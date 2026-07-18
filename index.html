@@ -1,0 +1,1063 @@
+<title>英検リーディング特訓</title>
+<style>
+:root{
+  --paper:#F5F0E4;
+  --paper-raised:#FFFFFF;
+  --ink:#242422;
+  --ink-soft:#6b6558;
+  --navy:#2B3A55;
+  --navy-deep:#1B2740;
+  --red-pen:#B23A2E;
+  --green-check:#3C7A5C;
+  --gold:#B4863A;
+  --border:#E0D6C0;
+  --rule:rgba(43,58,85,0.07);
+  --shadow:0 1px 2px rgba(36,36,34,0.06),0 6px 20px rgba(36,36,34,0.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#1B1C20;
+    --paper-raised:#25262C;
+    --ink:#EDE8DC;
+    --ink-soft:#A6A192;
+    --navy:#8CA0C6;
+    --navy-deep:#B9CAE8;
+    --red-pen:#E17A6C;
+    --green-check:#6FBE99;
+    --gold:#D9AE6B;
+    --border:#35363E;
+    --rule:rgba(237,232,220,0.06);
+    --shadow:0 1px 2px rgba(0,0,0,0.3),0 8px 24px rgba(0,0,0,0.35);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#1B1C20;--paper-raised:#25262C;--ink:#EDE8DC;--ink-soft:#A6A192;
+  --navy:#8CA0C6;--navy-deep:#B9CAE8;--red-pen:#E17A6C;--green-check:#6FBE99;
+  --gold:#D9AE6B;--border:#35363E;--rule:rgba(237,232,220,0.06);
+  --shadow:0 1px 2px rgba(0,0,0,0.3),0 8px 24px rgba(0,0,0,0.35);
+}
+:root[data-theme="light"]{
+  --paper:#F5F0E4;--paper-raised:#FFFFFF;--ink:#242422;--ink-soft:#6b6558;
+  --navy:#2B3A55;--navy-deep:#1B2740;--red-pen:#B23A2E;--green-check:#3C7A5C;
+  --gold:#B4863A;--border:#E0D6C0;--rule:rgba(43,58,85,0.07);
+  --shadow:0 1px 2px rgba(36,36,34,0.06),0 6px 20px rgba(36,36,34,0.07);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:none;
+}
+.serif{font-family:"Hiragino Mincho ProN","Yu Mincho",Georgia,"Times New Roman",serif;}
+h1,h2,h3{text-wrap:balance;margin:0;}
+button{font-family:inherit;}
+#app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;position:relative;}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:var(--paper);
+  border-bottom:1px solid var(--border);
+  padding:10px 16px;
+  display:flex;align-items:center;gap:10px;
+}
+.topbar .back{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--border);
+  background:var(--paper-raised);color:var(--ink);font-size:16px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;
+}
+.topbar .progress-wrap{flex:1;}
+.topbar .progress-label{
+  font-size:11px;color:var(--ink-soft);display:flex;justify-content:space-between;margin-bottom:4px;
+  font-variant-numeric:tabular-nums;letter-spacing:.02em;
+}
+.progress-track{height:6px;border-radius:4px;background:var(--rule);overflow:hidden;}
+.progress-fill{height:100%;background:var(--navy);border-radius:4px;transition:width .25s ease;}
+.topbar .score-chip{
+  flex:none;font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;
+  color:var(--green-check);white-space:nowrap;
+}
+
+/* ---------- home ---------- */
+.home{padding:20px 20px 40px;display:flex;flex-direction:column;gap:22px;}
+.hero{padding:22px 20px;border-radius:18px;background:linear-gradient(155deg,var(--navy) 0%,var(--navy-deep) 100%);color:#F3EEE1;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+.hero::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(180deg,rgba(255,255,255,0.05) 0px,rgba(255,255,255,0.05) 1px,transparent 1px,transparent 26px);pointer-events:none;}
+.hero .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;font-weight:600;}
+.hero h1{font-size:23px;margin-top:6px;line-height:1.4;}
+.hero p{margin:8px 0 0;font-size:13px;opacity:.85;line-height:1.6;}
+.hero .stat-row{display:flex;gap:18px;margin-top:16px;position:relative;}
+.hero .stat{font-variant-numeric:tabular-nums;}
+.hero .stat b{display:block;font-size:20px;font-family:"Hiragino Mincho ProN",Georgia,serif;}
+.hero .stat span{font-size:11px;opacity:.7;}
+
+.kyu-toggle{display:flex;gap:8px;}
+.kyu-toggle button{
+  flex:1;padding:10px 8px;border-radius:12px;border:1px solid var(--border);
+  background:var(--paper-raised);color:var(--ink-soft);font-size:13px;font-weight:600;cursor:pointer;
+  transition:all .15s ease;
+}
+.kyu-toggle button.active{border-color:var(--navy);color:var(--navy);background:color-mix(in srgb, var(--navy) 10%, var(--paper-raised));}
+:root[data-theme="dark"] .kyu-toggle button.active,
+@media (prefers-color-scheme:dark){.kyu-toggle button.active{background:color-mix(in srgb, var(--navy) 22%, var(--paper-raised));}}
+
+.section-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:2px;}
+
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.mode-card{
+  grid-column:span 2;
+  padding:18px;border-radius:16px;border:1px solid var(--border);background:var(--paper-raised);
+  text-align:left;cursor:pointer;box-shadow:var(--shadow);position:relative;
+  display:flex;flex-direction:column;gap:6px;
+}
+.mode-card.small{grid-column:span 1;}
+.mode-card .badge{
+  position:absolute;top:14px;right:14px;font-size:10px;font-weight:700;color:#fff;
+  background:var(--red-pen);padding:3px 8px;border-radius:20px;letter-spacing:.03em;
+}
+.mode-card .icon{font-size:22px;line-height:1;}
+.mode-card h3{font-size:16px;}
+.mode-card p{margin:0;font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
+.mode-card .count{font-size:11px;color:var(--navy);font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px;}
+.mode-card:disabled,.mode-card.disabled{opacity:.45;cursor:not-allowed;}
+.mode-card:active:not(.disabled){transform:scale(0.98);}
+
+.stats-panel{border:1px solid var(--border);border-radius:16px;background:var(--paper-raised);padding:16px 18px;box-shadow:var(--shadow);}
+.stat-line{display:flex;align-items:center;gap:10px;margin-top:10px;}
+.stat-line:first-of-type{margin-top:12px;}
+.stat-line .lbl{width:64px;font-size:12px;color:var(--ink-soft);flex:none;}
+.stat-line .bar{flex:1;height:8px;border-radius:5px;background:var(--rule);overflow:hidden;}
+.stat-line .bar i{display:block;height:100%;background:var(--green-check);border-radius:5px;}
+.stat-line .pct{width:38px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink-soft);flex:none;}
+
+.footer-note{text-align:center;font-size:11px;color:var(--ink-soft);line-height:1.7;padding-top:4px;}
+
+/* ---------- quiz ---------- */
+.quiz-body{padding:16px 18px 120px;flex:1;}
+.passage-card{
+  background:var(--paper-raised);border:1px solid var(--border);border-radius:16px;
+  padding:16px 18px;margin-bottom:16px;box-shadow:var(--shadow);
+  background-image:repeating-linear-gradient(180deg, transparent 0px, transparent 27px, var(--rule) 28px);
+}
+.passage-kicker{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:20px;background:var(--rule);color:var(--navy);}
+.tag.kyu{background:var(--navy);color:#fff;}
+.passage-title{font-size:16px;margin-top:4px;color:var(--navy-deep);}
+.mail-meta{font-size:11.5px;color:var(--ink-soft);border-bottom:1px dashed var(--border);padding-bottom:8px;margin-bottom:10px;line-height:1.9;font-variant-numeric:tabular-nums;}
+.mail-meta div span{color:var(--ink);font-weight:600;}
+.passage-text p{font-size:14.5px;line-height:1.85;margin:0 0 12px;color:var(--ink);}
+.passage-text p:last-child{margin-bottom:0;}
+.blank-token{
+  display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:22px;padding:0 6px;
+  border-radius:6px;border:1.5px dashed var(--navy);color:var(--navy);font-size:12px;font-weight:700;
+  vertical-align:-2px;font-variant-numeric:tabular-nums;
+}
+.blank-token.filled{border-style:solid;}
+.blank-token.correct{border-color:var(--green-check);color:var(--green-check);background:color-mix(in srgb, var(--green-check) 12%, transparent);}
+.blank-token.wrong{border-color:var(--red-pen);color:var(--red-pen);background:color-mix(in srgb, var(--red-pen) 12%, transparent);}
+.blank-token.current{background:var(--gold);border-color:var(--gold);color:#fff;}
+
+.question-card{background:var(--paper-raised);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);}
+.question-card .qno{font-family:"Hiragino Mincho ProN",Georgia,serif;font-size:13px;color:var(--red-pen);font-weight:700;margin-bottom:6px;}
+.question-card .qtext{font-size:15.5px;line-height:1.75;color:var(--ink);white-space:pre-line;}
+.question-card .qtext .blank-token{margin:0 2px;}
+.instr{font-size:12px;color:var(--ink-soft);margin-bottom:10px;}
+
+.choices{margin-top:16px;display:flex;flex-direction:column;gap:10px;}
+.choice{
+  display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+  padding:13px 14px;border-radius:13px;border:1.5px solid var(--border);background:var(--paper);
+  font-size:14.5px;color:var(--ink);cursor:pointer;line-height:1.5;
+}
+.choice .num{
+  flex:none;width:26px;height:26px;border-radius:50%;background:var(--paper-raised);border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--ink-soft);
+}
+.choice:active{transform:scale(0.99);}
+.choice.selected{border-color:var(--navy);}
+.choice.correct{border-color:var(--green-check);background:color-mix(in srgb, var(--green-check) 10%, var(--paper));}
+.choice.correct .num{background:var(--green-check);border-color:var(--green-check);color:#fff;}
+.choice.wrong{border-color:var(--red-pen);background:color-mix(in srgb, var(--red-pen) 10%, var(--paper));}
+.choice.wrong .num{background:var(--red-pen);border-color:var(--red-pen);color:#fff;}
+.choice.dim{opacity:.5;}
+.choice:disabled{cursor:default;}
+
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:13.5px;line-height:1.6;display:none;}
+.feedback.show{display:block;}
+.feedback.ok{background:color-mix(in srgb, var(--green-check) 14%, transparent);color:var(--green-check);}
+.feedback.ng{background:color-mix(in srgb, var(--red-pen) 14%, transparent);color:var(--red-pen);}
+.feedback b{font-weight:700;}
+
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:20;
+  display:flex;justify-content:center;
+  padding:12px 18px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,var(--paper) 60%,transparent);
+  pointer-events:none;
+}
+.bottom-bar .inner{max-width:560px;width:100%;pointer-events:auto;}
+.next-btn{
+  width:100%;padding:15px;border-radius:14px;border:none;background:var(--navy);color:#fff;
+  font-size:15px;font-weight:700;letter-spacing:.02em;cursor:pointer;box-shadow:var(--shadow);
+  display:none;
+}
+.next-btn.show{display:block;}
+.next-btn:active{transform:scale(0.98);}
+
+/* ---------- results ---------- */
+.results{padding:32px 22px 50px;text-align:center;}
+.results .ring{
+  width:150px;height:150px;border-radius:50%;margin:0 auto 18px;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  background:conic-gradient(var(--green-check) calc(var(--pct)*1%), var(--rule) 0);
+  position:relative;
+}
+.results .ring::before{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--paper);}
+.results .ring .num{position:relative;font-size:34px;font-weight:700;font-family:Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums;}
+.results .ring .sub{position:relative;font-size:11px;color:var(--ink-soft);}
+.results h2{font-size:19px;margin-bottom:6px;}
+.results .msg{font-size:13.5px;color:var(--ink-soft);line-height:1.7;margin-bottom:22px;}
+.results .breakdown{text-align:left;border:1px solid var(--border);border-radius:16px;padding:16px 18px;background:var(--paper-raised);margin-bottom:22px;}
+.results .actions{display:flex;flex-direction:column;gap:10px;}
+.btn{padding:14px;border-radius:13px;font-size:14.5px;font-weight:700;cursor:pointer;border:none;}
+.btn.primary{background:var(--navy);color:#fff;}
+.btn.ghost{background:transparent;border:1.5px solid var(--border);color:var(--ink);}
+.btn.review{background:var(--red-pen);color:#fff;}
+
+.hidden{display:none !important;}
+</style>
+<div id="app"></div>
+<script>
+"use strict";
+/* =========================================================
+   DATA — 英検2級・準1級 過去問（リーディング大問1〜3）
+   ========================================================= */
+const EXAMS = {
+  "g2-2025-2": {kyu:"2", label:"2025年度 第2回 2級"},
+  "g2-2025-3": {kyu:"2", label:"2025年度 第3回 2級"},
+  "g2-2026-1": {kyu:"2", label:"2026年度 第1回 2級"},
+  "p1-2025-3": {kyu:"p1", label:"2025年度 第3回 準1級"},
+  "p1-2026-1": {kyu:"p1", label:"2026年度 第1回 準1級"}
+};
+
+const VOCAB = [
+// ---- g2-2025-2 (17) ----
+{id:"g2-2025-2-v1",exam:"g2-2025-2",num:1,text:`When King Otto died, his son was still too young to ⟦1⟧ the kingdom. King Otto's brother looked after the country until the young prince was old enough to rule.`,choices:["overlap","govern","forgive","arrest"],answer:1},
+{id:"g2-2025-2-v2",exam:"g2-2025-2",num:2,text:`The IT company has greatly ⟦2⟧ since it opened five years ago. It now has offices in over 30 cities.`,choices:["suffered","reflected","expanded","influenced"],answer:2},
+{id:"g2-2025-2-v3",exam:"g2-2025-2",num:3,text:`Because Westbrook Junior High School's softball team won the state championship, they have ⟦3⟧ for next month's national finals.`,choices:["robbed","qualified","weighed","disappeared"],answer:1},
+{id:"g2-2025-2-v4",exam:"g2-2025-2",num:4,text:`After working as a taxi driver for more than 10 years, Sue has decided to try a new ⟦4⟧. She is now training to become a nurse.`,choices:["device","complaint","occupation","proverb"],answer:2},
+{id:"g2-2025-2-v5",exam:"g2-2025-2",num:5,text:`Matthew's story ⟦5⟧ his friends' attention completely. They hardly noticed how much time had passed while he was telling it.`,choices:["accepted","flattened","gripped","promised"],answer:2},
+{id:"g2-2025-2-v6",exam:"g2-2025-2",num:6,text:`The politician's view on education was ⟦6⟧ through his whole career. He never changed his opinion that teachers should be paid more.`,choices:["massive","internal","consistent","recent"],answer:2},
+{id:"g2-2025-2-v7",exam:"g2-2025-2",num:7,text:`A: How was your math test today, James?\nB: I did ⟦7⟧ well. I wasn't expecting to pass, but I ended up getting 82 percent.`,choices:["necessarily","surprisingly","continuously","faithfully"],answer:1},
+{id:"g2-2025-2-v8",exam:"g2-2025-2",num:8,text:`Susie wanted to make a salad, so she chopped up some tomatoes, onions, and avocadoes together. Then, she put the ⟦8⟧ in a bowl and added some spices.`,choices:["surgery","pollution","resort","mixture"],answer:3},
+{id:"g2-2025-2-v9",exam:"g2-2025-2",num:9,text:`Sports referees and umpires must have excellent ⟦9⟧. They have to be able to make accurate decisions in just a few seconds, often under great pressure.`,choices:["laughter","climate","illness","judgment"],answer:3},
+{id:"g2-2025-2-v10",exam:"g2-2025-2",num:10,text:`A: What type of government does our country have?\nB: Well, we live in a ⟦10⟧, so we can vote for the people we want to represent us.`,choices:["tragedy","democracy","mystery","philosophy"],answer:1},
+{id:"g2-2025-2-v11",exam:"g2-2025-2",num:11,text:`The security alarm in the hotel ⟦11⟧ in the middle of the night, so all the guests and workers had to leave quickly.`,choices:["dropped by","came down","passed on","went off"],answer:3},
+{id:"g2-2025-2-v12",exam:"g2-2025-2",num:12,text:`After graduating from college, Rachel got a job in a bookstore. She wants to work there ⟦12⟧, but she hopes to find a job in marketing in the future.`,choices:["in the old days","for the time being","up in the air","at the same time"],answer:1},
+{id:"g2-2025-2-v13",exam:"g2-2025-2",num:13,text:`The two cars looked ⟦13⟧ each other, but one cost three times as much as the other. The expensive one had far superior performance.`,choices:["jealous of","confident of","limited to","identical to"],answer:3},
+{id:"g2-2025-2-v14",exam:"g2-2025-2",num:14,text:`The teacher advised Emma to review her notes ⟦14⟧ relying only on the textbook. He said it would help her understand the material better and prepare well for the test.`,choices:["because of","provided that","rather than","even though"],answer:2},
+{id:"g2-2025-2-v15",exam:"g2-2025-2",num:15,text:`A: What do those birds ⟦15⟧?\nB: They seem to eat insects. Look, there's one catching a fly in its beak.`,choices:["turn in","cut off","feed on","hang on"],answer:2},
+{id:"g2-2025-2-v16",exam:"g2-2025-2",num:16,text:`A: Do we have to pay to see the butterfly garden at the zoo?\nB: No. It's ⟦16⟧. You can visit it whenever you want.`,choices:["out of breath","against its will","easy to use","free of charge"],answer:3},
+{id:"g2-2025-2-v17",exam:"g2-2025-2",num:17,text:`There are ⟦17⟧ good reasons for studying a foreign language, such as meeting new people and finding a job in another country.`,choices:["the other of","the most of","a kind of","a number of"],answer:3},
+// ---- g2-2025-3 (17) ----
+{id:"g2-2025-3-v1",exam:"g2-2025-3",num:1,text:`At the gym, Hugh did exercises to increase the strength of his ⟦1⟧ body. After a few months, people began to comment on his big chest muscles.`,choices:["major","upper","direct","elastic"],answer:1},
+{id:"g2-2025-3-v2",exam:"g2-2025-3",num:2,text:`Cindy had excellent views of the ocean and nearby islands as she stood at the edge of a tall ⟦2⟧. Looking down, she could see waves crashing on the rocks far below.`,choices:["troop","proverb","cliff","duty"],answer:2},
+{id:"g2-2025-3-v3",exam:"g2-2025-3",num:3,text:`A: How did your husband ⟦3⟧ when you told him about the baby?\nB: He was really happy. He says that he can't wait to become a dad.`,choices:["exist","react","seize","disappear"],answer:1},
+{id:"g2-2025-3-v4",exam:"g2-2025-3",num:4,text:`A: What do you want to be when you grow up, Amy?\nB: I'm not sure, but I think I'd like to be a ⟦4⟧. I want to learn about the meaning of life.`,choices:["president","spectator","philosopher","conductor"],answer:2},
+{id:"g2-2025-3-v5",exam:"g2-2025-3",num:5,text:`A: What did you do when you realized you had lost your passport?\nB: I started to ⟦5⟧, but then I remembered that I had put it in my suitcase.`,choices:["interact","panic","fly","swim"],answer:1},
+{id:"g2-2025-3-v6",exam:"g2-2025-3",num:6,text:`A: How is your new job going, Sarah?\nB: It's great, but there is so much to learn. My boss says we will ⟦6⟧ my progress next month.`,choices:["recover","review","expand","suspect"],answer:1},
+{id:"g2-2025-3-v7",exam:"g2-2025-3",num:7,text:`Neil stopped to ⟦7⟧ his shoelaces in the middle of the sidewalk. They had come undone while he was walking.`,choices:["tie","earn","hire","pour"],answer:0},
+{id:"g2-2025-3-v8",exam:"g2-2025-3",num:8,text:`A: Why do you think many people support the soccer team, even though it has not won a championship for twenty years?\nB: Because the fans have a lot of ⟦8⟧ to the team.`,choices:["fortune","distinction","loyalty","suspicion"],answer:2},
+{id:"g2-2025-3-v9",exam:"g2-2025-3",num:9,text:`Arguments often result from people's ⟦9⟧ of each other's ways, so it is important for everyone to try to understand the people around them.`,choices:["wealth","rage","ignorance","poverty"],answer:2},
+{id:"g2-2025-3-v10",exam:"g2-2025-3",num:10,text:`A: I heard you got lost in the mountains last weekend. That sounds scary!\nB: It was, but ⟦10⟧, I found a stream and followed it down to the road.`,choices:["innocently","thankfully","traditionally","resentfully"],answer:1},
+{id:"g2-2025-3-v11",exam:"g2-2025-3",num:11,text:`A: What did you do to get such a good score on your French test?\nB: I ⟦11⟧ to study all the vocabulary every night before I go to sleep.`,choices:["shake hands","give way","take pains","make sense"],answer:2},
+{id:"g2-2025-3-v12",exam:"g2-2025-3",num:12,text:`The two brothers were ⟦12⟧ the same size when they were children, but now, one of them is much bigger than the other.`,choices:["more or less","sooner or later","day and night","before and after"],answer:0},
+{id:"g2-2025-3-v13",exam:"g2-2025-3",num:13,text:`After Samantha and Mark took an expensive vacation, they could barely ⟦13⟧ the money they had left. They couldn't afford to eat at restaurants or buy new clothes.`,choices:["show off","put away","live on","consist of"],answer:2},
+{id:"g2-2025-3-v14",exam:"g2-2025-3",num:14,text:`A: Did your cat come home last night?\nB: Yes, he did. He came home at 3 a.m. He looked a little dirty, but otherwise he was ⟦14⟧.`,choices:["bit by bit","far and away","all or nothing","safe and sound"],answer:3},
+{id:"g2-2025-3-v15",exam:"g2-2025-3",num:15,text:`Clara went to the bookstore ⟦15⟧ a novel by an author she had heard about. She wanted to buy a copy to read that evening.`,choices:["in search of","for fear of","on behalf of","with regard to"],answer:0},
+{id:"g2-2025-3-v16",exam:"g2-2025-3",num:16,text:`A: What are you planning to do this afternoon?\nB: I think I'll ⟦16⟧. I didn't sleep well last night, so I'm feeling pretty tired.`,choices:["make a move","take a nap","make a wish","take a chance"],answer:1},
+{id:"g2-2025-3-v17",exam:"g2-2025-3",num:17,text:`A: Do you think many people will come to the company Christmas party?\nB: ⟦17⟧ I know, most people are planning to attend.`,choices:["As fast as","As far as","As long as","As well as"],answer:1},
+// ---- g2-2026-1 (17) ----
+{id:"g2-2026-1-v1",exam:"g2-2026-1",num:1,text:`In many countries, the ⟦1⟧ wears a white dress at a wedding. However, in some countries, she may wear a red dress.`,choices:["lawyer","warrior","surgeon","bride"],answer:3},
+{id:"g2-2026-1-v2",exam:"g2-2026-1",num:2,text:`The teacher asked her students to find Argentina on a ⟦2⟧. She wanted them to learn about countries that are far away from Japan.`,choices:["branch","globe","scale","trail"],answer:1},
+{id:"g2-2026-1-v3",exam:"g2-2026-1",num:3,text:`Yuki only started studying Korean two years ago, but she can already read the newspaper without any ⟦3⟧. Everyone is surprised by how quickly she has learned the language.`,choices:["glory","balance","difficulty","priority"],answer:2},
+{id:"g2-2026-1-v4",exam:"g2-2026-1",num:4,text:`A: Are you all right? You have a ⟦4⟧ to be quiet when you're worried.\nB: Do I? I never realized I was like that. I'm fine. I just don't have much to say today.`,choices:["tendency","discrimination","shelter","content"],answer:0},
+{id:"g2-2026-1-v5",exam:"g2-2026-1",num:5,text:`Teachers at Billings Academy try to ⟦5⟧ leadership qualities in their students. They teach the students how to communicate, make decisions, and take responsibility.`,choices:["hate","foster","divide","pronounce"],answer:1},
+{id:"g2-2026-1-v6",exam:"g2-2026-1",num:6,text:`On a ⟦6⟧ Saturday night, Mr. and Mrs. Nelson order pizza and watch TV together. But sometimes, they go out to a restaurant.`,choices:["gradual","chemical","typical","false"],answer:2},
+{id:"g2-2026-1-v7",exam:"g2-2026-1",num:7,text:`When the movie ended, many people in the theater began to ⟦7⟧. The story was very sad.`,choices:["occur","swell","tap","weep"],answer:3},
+{id:"g2-2026-1-v8",exam:"g2-2026-1",num:8,text:`The biology professor showed his students some videos of living cells. He wanted to ⟦8⟧ how cells work.`,choices:["occupy","polish","illustrate","congratulate"],answer:2},
+{id:"g2-2026-1-v9",exam:"g2-2026-1",num:9,text:`The Green Wolves and the Blue Stars were very evenly matched in the championship game. The Green Wolves ⟦9⟧ won when they scored a goal in the last seconds of the game.`,choices:["secretly","gently","barely","repeatedly"],answer:2},
+{id:"g2-2026-1-v10",exam:"g2-2026-1",num:10,text:`When the teacher said there would be a test next week, the students ⟦10⟧. They had hoped that they would have more time to study.`,choices:["frowned","slipped","guessed","crawled"],answer:0},
+{id:"g2-2026-1-v11",exam:"g2-2026-1",num:11,text:`⟦11⟧, people should drink eight glasses of water a day to stay healthy. However, some people may need more or less than this.`,choices:["For a fresh start","On a specific occasion","In case of emergency","As a general rule"],answer:3},
+{id:"g2-2026-1-v12",exam:"g2-2026-1",num:12,text:`Ben moved out of his parents' house and into an apartment last week. Now, he has to do everything ⟦12⟧, like cooking and cleaning.`,choices:["on the air","at a distance","to his surprise","on his own"],answer:3},
+{id:"g2-2026-1-v13",exam:"g2-2026-1",num:13,text:`In the meeting, the president said that he could not ⟦13⟧ the plan to expand the office because it would be too expensive.`,choices:["take away from","go along with","bring out in","watch out for"],answer:1},
+{id:"g2-2026-1-v14",exam:"g2-2026-1",num:14,text:`After ⟦14⟧ tests, the doctors discovered that Masahiro had a rare illness. They immediately started treating him.`,choices:["a series of","the edge of","a member of","the back of"],answer:0},
+{id:"g2-2026-1-v15",exam:"g2-2026-1",num:15,text:`A: Our presentation next week will include a lot of data. It will take a lot of work to prepare.\nB: ⟦15⟧, we are going to be very busy! Let's get started right away.`,choices:["In other words","In the beginning","Back and forth","On the contrary"],answer:0},
+{id:"g2-2026-1-v16",exam:"g2-2026-1",num:16,text:`The two paintings looked ⟦16⟧ each other at first, but when John looked more closely, he saw that they were very similar in one way.`,choices:["distinct from","composed of","absent from","threatening to"],answer:0},
+{id:"g2-2026-1-v17",exam:"g2-2026-1",num:17,text:`The company had to ⟦17⟧ some of its workers because it was losing money. It was a very difficult decision to make.`,choices:["flip over","lay off","bring about","catch up"],answer:1},
+// ---- p1-2025-3 (18) ----
+{id:"p1-2025-3-v1",exam:"p1-2025-3",num:1,text:`The men who escaped from prison ⟦1⟧ the police for three weeks, but they were finally caught and brought back.`,choices:["evaded","sterilized","wrecked","commuted"],answer:0},
+{id:"p1-2025-3-v2",exam:"p1-2025-3",num:2,text:`The novel was fascinating because it told the same story from several different ⟦2⟧. Each character saw the events in a very different way.`,choices:["reductions","nominations","maneuvers","perspectives"],answer:3},
+{id:"p1-2025-3-v3",exam:"p1-2025-3",num:3,text:`Although the bedrooms in the apartment were quite ⟦3⟧, the kitchen and dining room were small, so the couple decided not to rent it.`,choices:["supernatural","cowardly","spacious","compliant"],answer:2},
+{id:"p1-2025-3-v4",exam:"p1-2025-3",num:4,text:`The university will hold an event next month for graduating high school students who are thinking of ⟦4⟧ there next semester.`,choices:["enrolling","rebelling","radiating","solidifying"],answer:0},
+{id:"p1-2025-3-v5",exam:"p1-2025-3",num:5,text:`Although the actual battle lasted for almost a week, the writer decided to ⟦5⟧ all the events into one day in his novel to make it more dramatic.`,choices:["inhale","haunt","obstruct","compress"],answer:3},
+{id:"p1-2025-3-v6",exam:"p1-2025-3",num:6,text:`The ⟦6⟧ between the two neighboring teams is very strong. Sometimes, the players have even fought during games.`,choices:["forgery","candidacy","leniency","rivalry"],answer:3},
+{id:"p1-2025-3-v7",exam:"p1-2025-3",num:7,text:`A: Are you going anywhere for spring vacation, George?\nB: I have ⟦7⟧ plans to visit Spain, but I haven't booked anything yet.`,choices:["nutritious","righteous","tentative","universal"],answer:2},
+{id:"p1-2025-3-v8",exam:"p1-2025-3",num:8,text:`Medical students spend a lot of time studying human ⟦8⟧. They must memorize the terms for even the smallest parts of the body.`,choices:["reprimand","anatomy","esteem","distress"],answer:1},
+{id:"p1-2025-3-v9",exam:"p1-2025-3",num:9,text:`While the ⟦9⟧ of the mountain took them two days, the climbers were able to come down in less than twelve hours.`,choices:["warranty","fracture","hazard","ascent"],answer:3},
+{id:"p1-2025-3-v10",exam:"p1-2025-3",num:10,text:`The two fighter jets were flying so close to one another that the pilot of one of them was afraid they would ⟦10⟧.`,choices:["abide","collide","subside","preside"],answer:1},
+{id:"p1-2025-3-v11",exam:"p1-2025-3",num:11,text:`After carefully removing the screws, the technician was able to ⟦11⟧ the power supply from the computer and replace it with a newer model.`,choices:["detach","tame","unfold","bundle"],answer:0},
+{id:"p1-2025-3-v12",exam:"p1-2025-3",num:12,text:`The company gave its salespeople ⟦12⟧ over their daily work. They are now free to make their own decisions without having to get approval from management.`,choices:["ransom","precaution","autonomy","conservation"],answer:2},
+{id:"p1-2025-3-v13",exam:"p1-2025-3",num:13,text:`New Croix City is known for its ⟦13⟧ culture. People from all over the world come to live in the city, and it is famous for its diverse restaurants and neighborhoods.`,choices:["gloomy","tender","cosmopolitan","menacing"],answer:2},
+{id:"p1-2025-3-v14",exam:"p1-2025-3",num:14,text:`The little girl had a ⟦14⟧ in her eye as she told her grandmother about the new puppy her mother had given her. It was clear she was very happy.`,choices:["perch","breeze","gleam","sizzle"],answer:2},
+{id:"p1-2025-3-v15",exam:"p1-2025-3",num:15,text:`The children were hungry, so the couple decided to ⟦15⟧ the nearest town. They thought they could find a restaurant there.`,choices:["live off","make for","pass on","wipe out"],answer:1},
+{id:"p1-2025-3-v16",exam:"p1-2025-3",num:16,text:`Julia has decided her son, Rob, is old enough to ⟦16⟧ more responsibilities at home, so she will give him two additional jobs to do on weekends.`,choices:["iron out","toss in","take on","size up"],answer:2},
+{id:"p1-2025-3-v17",exam:"p1-2025-3",num:17,text:`The company wants to try all other options first, but it cannot ⟦17⟧ reducing its staff if its poor sales continue.`,choices:["sound off","draw back","turn up","rule out"],answer:3},
+{id:"p1-2025-3-v18",exam:"p1-2025-3",num:18,text:`The movie star asked the journalist to ⟦18⟧ after the interview. She promised to give him an exclusive story if he did.`,choices:["chip in","pull off","stick around","bear up"],answer:2},
+// ---- p1-2026-1 (18) ----
+{id:"p1-2026-1-v1",exam:"p1-2026-1",num:1,text:`In order to illustrate how a cell functions, the biology teacher drew a detailed ⟦1⟧ on the board showing all of its parts.`,choices:["cemetery","diagram","equation","forecast"],answer:1},
+{id:"p1-2026-1-v2",exam:"p1-2026-1",num:2,text:`A: I think this sentence in your essay is ⟦2⟧.\nB: Oh, you're right. It's almost the same as what I said in the previous paragraph.`,choices:["possessive","horizontal","redundant","drastic"],answer:2},
+{id:"p1-2026-1-v3",exam:"p1-2026-1",num:3,text:`In some countries, governments ⟦3⟧ the media in order to prevent criticism of them from being published.`,choices:["haul","envy","subtract","censor"],answer:3},
+{id:"p1-2026-1-v4",exam:"p1-2026-1",num:4,text:`The scholarship is only available to students who meet its requirements. A ⟦4⟧ must have excellent grades and be from a low-income background.`,choices:["referral","recipient","bouncer","successor"],answer:1},
+{id:"p1-2026-1-v5",exam:"p1-2026-1",num:5,text:`The scientist was accused of ⟦5⟧ his data after experts attempted to copy his experiments but were unable to produce the same results.`,choices:["triggering","fabricating","conserving","renouncing"],answer:1},
+{id:"p1-2026-1-v6",exam:"p1-2026-1",num:6,text:`Last week, a police officer stopped Javier and gave him a traffic ⟦6⟧ for driving faster than the speed limit.`,choices:["ransom","specimen","cavity","citation"],answer:3},
+{id:"p1-2026-1-v7",exam:"p1-2026-1",num:7,text:`Because some ⟦7⟧ was expected, the captain turned on the seat belt sign and asked all the passengers to return to their seats.`,choices:["distortion","generosity","turbulence","conjecture"],answer:2},
+{id:"p1-2026-1-v8",exam:"p1-2026-1",num:8,text:`After several years with almost no rain, the area became a ⟦8⟧ wasteland where no trees or other plants could survive.`,choices:["nutritious","diverse","barren","coincidental"],answer:2},
+{id:"p1-2026-1-v9",exam:"p1-2026-1",num:9,text:`When Simon pulled on the rope, it suddenly became ⟦9⟧. He realized that it must have come untied at the other end.`,choices:["slack","sparse","vast","vital"],answer:0},
+{id:"p1-2026-1-v10",exam:"p1-2026-1",num:10,text:`The patient was diagnosed with a vitamin ⟦10⟧. The doctor said she would need to take supplements until her vitamin levels were normal again.`,choices:["descendant","triumph","emission","deficiency"],answer:3},
+{id:"p1-2026-1-v11",exam:"p1-2026-1",num:11,text:`Tanya seemed shy and nervous when she entered her new school, but she is now ⟦11⟧ socially and has made a lot of friends.`,choices:["flourishing","pledging","scattering","drooping"],answer:0},
+{id:"p1-2026-1-v12",exam:"p1-2026-1",num:12,text:`The art student showed her ⟦12⟧ to the gallery owner. It contained samples of her paintings, drawings, and photographs.`,choices:["reptile","glacier","blockade","portfolio"],answer:3},
+{id:"p1-2026-1-v13",exam:"p1-2026-1",num:13,text:`The teacher asked the student to ⟦13⟧ his essay. She said it should be about half the length it was.`,choices:["abbreviate","attest","carve","yield"],answer:0},
+{id:"p1-2026-1-v14",exam:"p1-2026-1",num:14,text:`The patient was in so much pain that the dentist had no choice but to ⟦14⟧ the patient's damaged tooth.`,choices:["radiate","magnify","extract","impart"],answer:2},
+{id:"p1-2026-1-v15",exam:"p1-2026-1",num:15,text:`The company was badly affected by the financial crisis and nearly ⟦15⟧, but it has now recovered and is making a profit again.`,choices:["sank in","let out","went under","lived off"],answer:2},
+{id:"p1-2026-1-v16",exam:"p1-2026-1",num:16,text:`The police officer became suspicious of the man because his story did not ⟦16⟧. He was later found to have lied to the police.`,choices:["add up","read into","take off","fall out"],answer:0},
+{id:"p1-2026-1-v17",exam:"p1-2026-1",num:17,text:`The patient tried to ⟦17⟧ from the hospital without anyone noticing, but the nurse saw him and stopped him.`,choices:["slip away","tear up","drop out","follow up"],answer:0},
+{id:"p1-2026-1-v18",exam:"p1-2026-1",num:18,text:`A: Our meeting prep took longer than expected.\nB: Yeah, the budget review really ⟦18⟧ most of our afternoon.`,choices:["fed off","burnt out","fell through","ate up"],answer:3}
+];
+
+const FILL = [
+{id:"g2-2025-2-fA",exam:"g2-2025-2",title:"A Toy Made from a Spring",paragraphs:[
+`There are many inventions in the world, and they have made our lives richer and more interesting. Thomas Edison repeated experiments and finally achieved his original goal of inventing the light bulb. Some inventions, like Edison's light bulb, are the result of the inventor's desire to create them from the beginning.`,
+`⟦18⟧, there are other types of inventions that were created by chance. A toy called the Slinky is one of them.`,
+`Richard James was an engineer working for the United States Navy. He was given the task of coming up with an idea to protect expensive instruments on the ship during the rough ocean travel. One day, while he was dealing with a spring, he ⟦19⟧ from a shelf. Instead of falling where he thought it would, it moved along the shelf. It looked as if it was walking down the stairs. He let the spring fall to the floor again and again to check that it moved like a living thing each time.`,
+`After showing his wife his interesting discovery, he decided to develop it into a toy. She thought about the name that would suit the toy. She looked up some words in the dictionary and chose the word slinky. She chose the name because it meant "elegant and smooth movement." When James tried to demonstrate and sell it at a department store, he was worried. He thought that ⟦20⟧. However, when he arrived, many shoppers were there to buy the toy. Ever since then, the Slinky has been enjoyed by many children around the world.`
+],blanks:[
+{num:18,choices:["As a result","In other words","On the other hand","In the same way"],answer:2},
+{num:19,choices:["accidentally dropped it","took some books","suddenly heard some noise","picked up one document"],answer:0},
+{num:20,choices:["people owned one already","the store did not have space","people might not come to buy one","the store would run out of stock"],answer:2}
+]},
+{id:"g2-2025-2-fB",exam:"g2-2025-2",title:"Learning from Owls",paragraphs:[
+`Owls are active at night because darkness works to their advantage. They have large eyes to gather as much light as possible. This helps them spot animals in the dark. What helps them find animals in the dark is not only their eyes but also their ears. Their ears are located at different heights on the left and right sides of their heads. This makes the time at which ⟦21⟧ different. They analyze this difference instantly and determine the accurate position of the animals.`,
+`Spotting food is only the first step when animals hunt for their food. The hunters must get closer and catch their food before being noticed. Owls are also good at this. Many birds tend to make noise when cutting through the wind because air moves through their feathers in uncontrolled ways. However, the edges of owl feathers are unique. The special design helps create ⟦22⟧. This allows them to fly quietly and long distances without being noticed.`,
+`Some researchers are considering using the owl's feather structure in airplane design. A team at the University of London made a copy of owl feathers with 3D printing. They created model airplane wings with a structure similar to that of owl feathers and studied how air flowed around them. The research could help reduce noise from airplanes. This is very important for people in areas near airports, where more flights have caused higher noise levels. ⟦23⟧, many people hope for progress in this technology.`
+],blanks:[
+{num:21,choices:["animals make some noise","owls sleep in the day","sound arrives at each ear","their eye recognizes the light"],answer:2},
+{num:22,choices:["a smooth and silent air movement","a loud hitting sound in the air","a strong air movement to fly up","a color change in their wings"],answer:0},
+{num:23,choices:["In spite of this","To begin with","Even so","Therefore"],answer:3}
+]},
+{id:"g2-2025-3-fA",exam:"g2-2025-3",title:"A New Approach to Design",paragraphs:[
+`British university graduate Gabriel Kay has designed a new type of kettle, a kitchen tool to boil water, and named it Osiris. What makes it unique is that ordinary people can repair it easily. It is difficult to ⟦18⟧. Unlike these kettles, Osiris can be separated simply by removing two screws at the bottom. This structure not only allows for the replacement of broken parts but also makes it possible for users to change the color or design of specific parts if they desire a different look.`,
+`His design has the potential to change consumers' behavior patterns regarding electrical products. Today, most products are expected to be thrown away when they break. This culture of throwing away broken items and buying new ones has led to a large amount of electronic waste in Britain. Kay did not give up his design's appearance to overcome this situation. He provides a product that looks good and is also easy to repair. By doing so, he encourages people to ⟦19⟧. This is how he helps reduce electronic waste.`,
+`His design was introduced by a program that encourages new graduates with eco-friendly ideas. This program emphasizes the importance of being able to fix things and make them last a long time. ⟦20⟧, the program supports a future surrounded by eco-friendly products that follow the "reduce, reuse, and recycle" idea. The program shows how young designers can help solve environmental problems. In the future, fixing and continuing to use items may become more common than throwing them away.`
+],blanks:[
+{num:18,choices:["boil water quickly with old electric kettles","design colorful electric kettles","take apart most electric kettles at home","try new electric kettles in shops"],answer:2},
+{num:19,choices:["use the product for a long time","buy many products one after another","grow their personal collection of devices","find devices with more features"],answer:0},
+{num:20,choices:["Even so","In this way","Otherwise","What is worse"],answer:1}
+]},
+{id:"g2-2025-3-fB",exam:"g2-2025-3",title:"The Power of Familiarity",paragraphs:[
+`Even when people show no interest in certain things at the beginning, after they see or hear them many times, they gradually come to like them. People often observe this interesting phenomenon in daily life. For example, when people listen to a song for the first time, it may not stay in their memory. After hearing it several times in their everyday life, they ⟦21⟧. This effect is often used in different areas with the intention of increasing sales and popularity.`,
+`Robert Zajonc first observed this effect in an experiment. In the experiment, he showed college students pictures of people's faces from a graduation album. The pictures were picked without any special order or reason. Some pictures were shown more times than others. The more often students saw a picture, the more they liked it. Zajonc also did the same experiment using letters instead of pictures to avoid ⟦22⟧. The results were the same. The students liked things more when they were shown more often.`,
+`When people make a decision, they should keep in mind that this effect is working. They should carefully consider different choices when making a decision. While this effect is not always negative, if they ignore it, they will not be able to make a correct decision. ⟦23⟧, when people just choose the familiar options again and again, they will narrow their views. This repeated pattern will cause them to miss out on options for growth and better experiences.`
+],blanks:[
+{num:21,choices:["can say when they heard the song","keep some distance from the song","may buy the song without hesitation","learn how to play musical instruments"],answer:2},
+{num:22,choices:["the possible influence of people's expressions","the negative feelings toward certain letters","the possible effect of their rooms","the negative influence of outside noise"],answer:0},
+{num:23,choices:["On the contrary","Meanwhile","Fortunately","Moreover"],answer:3}
+]},
+{id:"g2-2026-1-fA",exam:"g2-2026-1",title:"Efforts at a Village",paragraphs:[
+`El Pital is a rural village in Honduras. Like many places in this country, it faced ⟦18⟧. Literacy rates were low in the community, and few students had access to books. To solve this problem, an artist and young people worked together to invent a special character named Bibliobandido. They did this to help children enjoy learning to read and write. This character wore a mask and went around the village. Children were told that he would get hungry unless they fed him their stories. Motivated by this, children began writing stories.`,
+`Efforts were made to make children believe that Bibliobandido was real. Costumes were created, rumors were spread, and dramatic scenes were performed to bring him to life. During one visit, Bibliobandido appeared in the village on a horse, and children were asked to create new stories within an hour so that he would not starve. This activity turned a writing task into an exciting community event. This was possible because ⟦19⟧ to make the event successful. Their efforts brought people of different ages together.`,
+`The story of Bibliobandido spread to other places and led to some interesting developments. In North America, the idea was changed to fit different places and cultures. For example, in New York, a female character called La Dama Violeta was created as a subway superhero. She protected passengers from having the newspapers and books they were reading stolen by Bibliobandido. ⟦20⟧, this character added a creative twist to public reading while traveling and reminded people of the joy of reading.`
+],blanks:[
+{num:18,choices:["a lack of educational resources","a decline in the number of children","the loss of safe school routes","poor cooperation among villagers"],answer:0},
+{num:19,choices:["many people worked behind the scenes","some children watched quietly from home","almost no children waited to meet him","several students talked about the costumes"],answer:0},
+{num:20,choices:["To begin with","Unfortunately","In this way","On the other hand"],answer:2}
+]},
+{id:"g2-2026-1-fB",exam:"g2-2026-1",title:"The Science of Fear",paragraphs:[
+`Fear is a natural emotion that helps protect people from danger. When people see dangerous animals or hear a sudden loud noise, fear quickly makes the brain react and send a message to the body. This reaction causes changes such as a faster heart rate, quicker breathing, and tense muscles. These changes ⟦21⟧. This is called the "fight-or-flight" response to fear or stress, which gets the body ready to act immediately. Fear has been helping humans survive for millions of years.`,
+`Sometimes, people feel fear even when they are not facing real danger. For example, some people feel afraid when they watch a scary scene in a movie, although they are in a safe place. The brain uses memories and past experiences to predict possible danger and generate fear, causing the body to react strongly and become more alert. Some people ⟦22⟧. They like scary things and seek excitement. This also explains why many people enjoy activities such as riding roller coasters.`,
+`However, fear is not always enjoyable. Some people feel fear too often or too intensely. In such cases, the brain treats normal events as dangerous, which can lead to problems. ⟦23⟧, this intense fear can make everyday activities feel overwhelming and difficult. Recent studies have identified specific brain mechanisms that allow people to control learned fears, offering hope for more effective treatments. Currently, scientists are studying how fear is generated in the brain and seeking solutions for those who suffer from it.`
+],blanks:[
+{num:21,choices:["make people feel sleepy and calm","prepare people for escape or defense","stop people from moving their bodies","help people pretend they are not scared"],answer:1},
+{num:22,choices:["are even fascinated by this feeling","are often afraid of opening their eyes","forget fear soon after it happens","love surprising their friends and family"],answer:0},
+{num:23,choices:["On the other hand","Fortunately","Without this","In particular"],answer:3}
+]},
+{id:"p1-2025-3-fA",exam:"p1-2025-3",title:"Early Education for Low-Income Children",paragraphs:[
+`It is often said that early childhood education, such as preschool, provides important benefits to children in later life. In particular, many educators believe that providing children from low-income families with the basic skills that they need to avoid falling behind their wealthier peers or even dropping out of school altogether is essential. ⟦19⟧, many US states have implemented preschool programs that offer such families access to early education.`,
+`One such program was started in the state of Tennessee, and researchers were optimistic that it would help to prepare low-income children there for long-term success in school. However, it was discovered that the program ⟦20⟧. Early on, the program's students appeared to be better prepared for school. When the researchers examined their results in the third grade, though, the students' academic results were poorer than the results of those who had not attended the program. By the sixth grade, they had declined even further.`,
+`According to some researchers, the problem with early-education programs for low-income children, like the one in Tennessee, lies in ⟦21⟧. It had qualified educators who focused on developing the children's basic skills, such as writing letters and numbers. In theory, such methods sound appropriate, but researchers point out that early education programs that are often chosen by wealthier parents emphasize play activities in which children learn to express themselves, develop social skills, and concentrate. There is growing evidence that this would be a more effective approach for programs for low-income students as well.`
+],blanks:[
+{num:19,choices:["Similarly","Nevertheless","Consequently","Unexpectedly"],answer:2},
+{num:20,choices:["actually did more than that","took time to have an effect","helped only wealthier students","had the opposite effect"],answer:3},
+{num:21,choices:["an insufficient number of teachers","how the children were taught","the length of the program","how the schools were chosen"],answer:1}
+]},
+{id:"p1-2025-3-fB",exam:"p1-2025-3",title:"Smuggling in Cornwall",paragraphs:[
+`Like people in some other areas of England in the eighteenth century, residents of coastal communities in Cornwall ⟦22⟧. Fishing, farming, and mining were important industries in Cornwall, but many workers struggled to take enough money home to feed their families. As a result, some turned to smuggling — an illegal trade in goods such as wool, tea, and alcohol. The trade was a way for people to try to avoid paying duties, a kind of tax on daily items that the government had introduced. Some poor people felt the duties were unfair, and so they became willing participants in the smuggling trade.`,
+`Smuggling throughout England caused enormous financial losses for the government. ⟦23⟧, however. Despite government efforts to prevent them, smuggling operations along the coast had existed since at least the previous century. In Cornwall, they became well-organized, which helped them avoid officials who were trying to enforce anti-smuggling laws. The large number of landing places, often small beaches, along with the support of local communities, made law enforcement a challenging task. It could also be dangerous. When officials confronted smugglers, violence was not unusual, and there were instances of officials being killed.`,
+`Over time, the government took more decisive action to defeat smuggling. This included patrols by soldiers and greater use of patrol boats. ⟦24⟧, the government reviewed the duties on some imports, such as tea. These were reduced significantly from the late eighteenth century. Although smuggling was not completely eliminated, such developments made the trade much less appealing.`
+],blanks:[
+{num:22,choices:["benefited from legal protection","supported government policies","faced economic hardship","did not have to pay taxes"],answer:2},
+{num:23,choices:["Some officials were very effective","The problem was not new","Community leaders opposed the smugglers","The money was usually recovered"],answer:1},
+{num:24,choices:["In contrast","Moreover","Even so","In other words"],answer:1}
+]},
+{id:"p1-2026-1-fA",exam:"p1-2026-1",title:"Birth Order",paragraphs:[
+`The idea that the order in which children are born can have a lasting and dramatic effect on their personalities was developed by the Austrian psychologist Alfred Adler more than a century ago. ⟦19⟧, Adler believed that firstborns tended to be responsible yet anxious, that middle children were more diplomatic, and that youngest siblings were more rebellious. Today, the theory is featured in many parenting books.`,
+`Extensive research has been conducted on birth order. One notable study, for example, examined thousands of teenagers and found that it did lead to some measurable differences. Eldest siblings, for instance, differed from others in terms of things like responsibility and anxiety. However, while firstborns were, as expected, found to be more responsible, they tended to be less anxious, which did not fit the stereotype. In addition to such contradictions, the differences for every birth position were extremely slight. According to the researchers, associations between birth order and a person's character ⟦20⟧.`,
+`As children grow, there are obvious differences in everything from maturity to rebelliousness. Parents often observe that younger children have less self-control and disobey them more than older children. However, it is also true that this ⟦21⟧. It therefore seems that what many people take to be birth order affecting personality is really just the temporary stages of development their children are going through. Personality, experts tell us, is determined more by things like genetics and one's living environment than it is by the order in which children were born.`
+],blanks:[
+{num:19,choices:["Consequently","Specifically","Nonetheless","Otherwise"],answer:1},
+{num:20,choices:["have less effect on youngest siblings","become stronger as children age","are mostly meaningless","should be more widely accepted"],answer:2},
+{num:21,choices:["tends to fade with time","is related mainly to intelligence","affects their success as adults","is due to parenting styles"],answer:0}
+]},
+{id:"p1-2026-1-fB",exam:"p1-2026-1",title:"Digital Nations",paragraphs:[
+`The small Polynesian island nation of Tuvalu is in danger of disappearing forever. Scientists have predicted that, decades from now, living in Tuvalu will become impossible due to rising sea levels caused by climate change. When that happens, the only option for Tuvaluans will be to move elsewhere. ⟦22⟧, the preparations for doing this are already in place. Tuvalu has negotiated an agreement with Australia that allows a certain number of its people to emigrate there every year.`,
+`Tuvalu's government is doing what it can to save its nation. Sea barriers have been built, and work is underway to create an area of raised land that will provide a habitable area for residents. However, the government knows these measures may be useless in the long term. So, it ⟦23⟧. A few years ago, it set up the Future Now Project. Part of this project involves creating a virtual reconstruction of the nation. Along with preserving geographical features, the project aims to create a digital record of Tuvalu's people and customs.`,
+`Some critics claim the resources required for the project could be better used to tackle climate change. In response, Tuvalu's government points out that the project ⟦24⟧. The current international treaty states that sovereign nations must have a "defined territory" and a "permanent population." Tuvalu's government hopes to pioneer a new form of statehood that allows it to continue to exist by meeting these criteria in a virtual form. This could also help to ensure the survival of other island nations facing similar threats from the sea.`
+],blanks:[
+{num:22,choices:["On the contrary","Despite this","Similarly","In fact"],answer:3},
+{num:23,choices:["is turning to technology instead","is planning to construct stronger defenses","has stopped all current projects","has requested help from other nations"],answer:0},
+{num:24,choices:["is no longer necessary","should not take long to complete","will not only benefit Tuvalu","has no clear purpose"],answer:2}
+]}
+];
+
+const READING = [
+{id:"g2-2025-2-rA",exam:"g2-2025-2",title:"Important course information",format:"email",
+ meta:{from:"Sarah Freeman <sfreeman@careerdevelopment.com>",to:"All Course Participants <participants@careerdevelopment.com>",date:"March 23",subject:"Important course information"},
+ paragraphs:[
+`Dear marketing course participants,`,
+`Thank you for applying for the marketing course. Before your first lesson, we'd like to give you some essential information. In the first session, we'll talk about today's marketing needs. To help you understand, please watch a fifteen-minute video of basic concepts and practical examples before the first class on April 6. After watching it, there will be a short quiz to test your understanding.`,
+`We will have lessons every Tuesday and Thursday in April and May at 7 p.m. However, there will be a slight change in the schedule because the instructor of this course will be away for one week to attend an international conference. So, two classes for that week will be held in June. Due to this change, the course will end on June 6.`,
+`If you miss a lesson, we offer a way to catch up. We'll post videos of each lecture on the web. However, we allow you to take this offer only twice during the course period because discussing the materials with your classmates is an important part of this class. When you miss three sessions or more, please talk to your manager. We look forward to seeing you soon!`,
+`Best regards, Sarah Freeman (Marketing Course Administration)`
+],questions:[
+{num:24,q:"Why does Sarah Freeman want course participants to take the quiz?",choices:["To prepare a short video to show in the class.","To check their understanding of the content of the video.","To help participants prepare their presentations.","To divide participants into groups based on their understanding."],answer:1},
+{num:25,q:"The class schedule will be changed because",choices:["another group will use the classroom.","some of the weeks include national holidays.","the instructor will be at another location.","some participants will take math examinations."],answer:2},
+{num:26,q:"What is one thing Sarah says about catching up with a class?",choices:["Participants can talk with the instructor online.","Participants can take lessons from different marketing courses.","Participants can receive class materials by e-mail.","Participants can watch videos of two classes online."],answer:3}
+]},
+{id:"g2-2025-2-rB",exam:"g2-2025-2",title:"The Mirror Test",format:"article",paragraphs:[
+`Humans and animals are different in many ways. Some say only humans can have a language and a culture. Among these discussions, one idea that is often discussed is whether only humans can recognize or tell the difference between themselves and others. The mirror test is used to judge this. It is done by putting a mark on an animal's body. The mark is put in a place where the animal cannot see without the help of a mirror. If the animal tries to remove the mark on its body, it shows that the animal recognizes itself.`,
+`The same test was done on fish called cleaner wrasses in a tank with a mirror. At first, they attacked their reflection. This could be because they thought the reflection was another fish. Later, they changed how they swam and checked if the fish in the mirror also changed how they swam. After they got used to the mirror, they were put to sleep, and a mark was put on them. When they woke up and looked in the mirror, many of them tried to take the mark off their body. They did so by brushing their body against the tank or the sand on the bottom.`,
+`They also recognized themselves in photographs. In a test done after the mirror test, researchers showed the fish some pictures. When they were shown a picture of themselves with a mark on their body, they tried to remove the mark from their body. However, they did not act the same way when pictures of other fish with a mark were shown. This suggests that they recognize differences between themselves and other fish.`,
+`The mirror test has led to much discussion and debate. First, animals that have not seen a mirror before might not understand that what is in the mirror is themselves. It does not suggest that they do not recognize themselves. Instead, it shows that they have no idea how a mirror works. Moreover, vision is not the main sense for all animals. Some animals rely more on smell than vision, so failing the mirror test does not always mean they cannot recognize themselves.`
+],questions:[
+{num:27,q:"The mirror test is used",choices:["to test an animal's ability to see in the dark.","to find out how far an animal can see outside.","to determine if an animal can recognize itself.","to see when a baby recognizes who its mother is."],answer:2},
+{num:28,q:"How did the cleaner wrasses check if the fish in the mirror was themselves?",choices:["They opened and closed their mouths many times.","They compared the color of their body to that of the mirrored fish.","They tried to touch the fish in the mirror with their fins.","They began to swim in a different way than before."],answer:3},
+{num:29,q:"What behavior did the cleaner wrasses take when they were shown a picture of themselves with a mark?",choices:["They tried to get rid of the mark on their body.","They escaped from the picture and hid behind a rock.","They ignored the picture and showed no interest in it.","They began swimming with other fish in the tank."],answer:0},
+{num:30,q:"In the discussion about the mirror test, it has been pointed out that",choices:["it costs a lot of money and takes too much time.","it is too dangerous to use a piece of glass in the water.","it only works on fish and some types of monkeys.","it needs to consider the other senses that animals have."],answer:3},
+{num:31,q:"Which of the following statements is true?",choices:["Some fish can understand the difference between themselves and others.","The cleaner wrasses were marked first and then placed in a tank with a mirror.","The cleaner wrasses did not notice the marks that were put on their bodies.","It was found that animals with large brains understood how to use mirrors."],answer:0}
+]},
+{id:"g2-2025-3-rA",exam:"g2-2025-3",title:"Retirement party",format:"email",
+ meta:{from:"Julia Young <j_young@nflowtech.com>",to:"Todd Musk <t_musk@nflowtech.com>",date:"June 19",subject:"Retirement party"},
+ paragraphs:[
+`Hi, Todd,`,
+`Thank you for giving me some time over the phone this morning. I hope that I didn't cause you much trouble. After the call, our team finally decided on all the details of the retirement party for our manager, Mr. Jenkins. This will be a special opportunity for us to show how thankful we have been for his long years of achievement at the company.`,
+`For this party, we are planning a surprise movie to be shown on a large screen. This will include slides about Mr. Jenkins's key achievements since joining the company, special photos with his coworkers, and messages from his customers' companies. By displaying it this way, everyone at the party will be able to look back on his great career. For this event to be successful, the professional support of the IT department is very important, so we would like to ask for your help.`,
+`We have collected all the photos, but we're having trouble creating a clear and exciting graphic to show his great sales results over the years. We have the data and need help turning it into a powerful picture. For the event day, we want good video and sound, and we would like to help set up the right equipment. I'm truly sorry to trouble you during your busy time, but I would be delighted if you could help us with this.`,
+`Best wishes, Julia Young (Sales Department, New Flow Technologies)`
+],questions:[
+{num:24,q:"What happened after the phone call today?",choices:["The manager announced a new company policy about retirement.","The IT department talked about new computers for the office.","Julia Young's team agreed on details for a future celebration.","Employees talked about taking over tasks from Mr. Jenkins."],answer:2},
+{num:25,q:"The surprise movie for Mr. Jenkins's retirement party will",choices:["show messages from people who are not members of his company.","be sent to the family members of Mr. Jenkins's coworkers from the past.","include a short company history and a timeline of its growth.","be shown on display screens set up on each table during the party."],answer:0},
+{num:26,q:"What does Julia Young want help with?",choices:["Collecting the necessary numbers about Mr. Jenkins's sales to make slides.","Putting together a list of songs to play for people to choose from.","Checking and preparing computers at the sales department before the party.","Creating something exciting to show Mr. Jenkins's history at the company."],answer:3}
+]},
+{id:"g2-2025-3-rB",exam:"g2-2025-3",title:"Stopping Advertisements",format:"article",paragraphs:[
+`It is said that the earliest advertisement appeared in ancient Egypt. Later, after newspapers were invented, advertising spread as a way for businesses to share information about their products. This tool not only encouraged people to buy goods and helped businesses make money but also caused problems with negative effects on everyday life. The increase in advertisements has led to more advertisements with wrong information and has changed the look of cities by covering streets with many signs and billboards.`,
+`Different countries have set up rules stopping advertisements for some products and services to protect public health and well-being. For example, many countries have reduced or fully stopped tobacco advertising due to tobacco's harmful effects on health. Also, some countries, like Australia and the UK, have set strict laws to control the advertising of alcohol to young people. Some areas have removed advertisements for unhealthy food from schools. In this way, advertising has been controlled strictly to protect people's health.`,
+`In the early 2000s, São Paulo, Brazil, passed the Clean City Law. This law prohibited advertisements on taxis and buses, and outside store entrances. Many advertisements were removed, and it became possible for citizens to enjoy the beauty of buildings. However, electronic signs, which had started to gain popularity, could be used even under the law. Later, in Grenoble, France, the decision was made to ban certain advertisements, including electronic signs. Some companies tried to introduce new electronic signs before the decision, but they could not. In Grenoble, after advertisements were removed, the spaces for the signs were planted with trees and plants.`,
+`Advertisement bans are not welcomed everywhere. The local government of Vernier, Switzerland, has tried to ban outdoor advertisements. The government argued that the city's view was spoiled by too many advertisements and that it was necessary to remove them to bring back its beauty and improve the overall environment. However, freedom of speech is emphasized in the country, and the right to advertise is seen as an important part of that freedom. Some believe that banning advertisements would go against this right. Moreover, some businesses worry that they might lose customers if advertisements are banned.`
+],questions:[
+{num:27,q:"With an increase in advertisements in people's daily lives,",choices:["people have become more likely to come across advertisements with incorrect information.","stores and businesses put more effort into creating better advertisements than others.","the importance of advertising in ancient Egypt has become the target of study.","even ordinary people have begun to make their own advertisements for different purposes."],answer:0},
+{num:28,q:"Why have some countries decided to control certain types of advertisements?",choices:["To encourage young people to cook more often at home.","To promote products that are good for the environment.","To protect people's health from being harmed.","To increase profits for businesses selling healthier products."],answer:2},
+{num:29,q:"Under São Paulo's Clean City Law, electronic signs were",choices:["given a few years before they were completely banned.","discussed more often than any other topic in advertisements.","criticized by government officials more.","left without becoming the target of the law."],answer:3},
+{num:30,q:"In Switzerland, some people think that",choices:["banning advertisements would be against the right to advertise and freedom of speech.","removing advertisements would improve the economy and bring more tourists.","fewer advertisements will lead to a decrease in the number of violent crimes.","it will be easier for the cities to invite new businesses by banning advertisements."],answer:0},
+{num:31,q:"Which of the following statements is true?",choices:["Television appeared in the twentieth century mainly to broadcast advertisements.","Advertisements can help businesses share information about their products and make a profit.","São Paulo followed Grenoble's successful way to ban electronic advertisements.","Freedom of speech is the most important right above all other rights in Switzerland."],answer:1}
+]},
+{id:"g2-2026-1-rA",exam:"g2-2026-1",title:"Your service",format:"email",
+ meta:{from:"Matthew Watts <mwatts@polarvillageelementary.edu>",to:"Mary Carter <mcarter@trackfitrentals.com>",date:"May 27",subject:"Your service"},
+ paragraphs:[
+`Dear Mary Carter,`,
+`My name is Matthew Watts, and I am a teacher at Polar Village Elementary School. We are looking for an outdoor facility where we can hold an athletic event this fall. One of my coworkers recommended your facility and suggested I contact you. She used one of the grounds for an event at the school where she had previously worked. Also, your facility is appealing because it is easy to access from several train stations.`,
+`Although the exact date has not been set, our athletic event will take place on a weekday in September or October. We hope to use the large ground from 8 a.m. to 3 p.m. Currently, we expect about 150 people to attend the event, including some parents and teachers. According to the website, this is about the number of people your facility can hold.`,
+`Could you please let me know which date might be suitable for our event? It would be great if you could provide a few possible dates. We can meet to discuss the details of the event as needed. Our school is close to your main office, and we have enough teachers and staff. Therefore, we can easily adjust our schedules to make sure at least one person can visit for the meeting before 5 p.m. on the day you choose.`,
+`Sincerely, Matthew Watts (Polar Village Elementary School)`
+],questions:[
+{num:24,q:"What is one reason Matthew Watts is interested in the facility?",choices:["The ground is perfect for camping.","The staff working there is helpful.","It is located near public transportation.","It is popular among schoolchildren."],answer:2},
+{num:25,q:"Regarding the event that is being planned,",choices:["the number of people will likely be appropriate for the space.","it will happen only on weekends this September or October.","only the students from the school will attend this year.","it will last all day until the end of the year."],answer:0},
+{num:26,q:"Why does Matthew mention the location of the school and the number of staff to Mary Carter?",choices:["To suggest changing the time of the event to the morning.","To ask if the facility staff can help prepare for the event.","To explain that the school needs more teachers than it has.","To show that visiting her in the office is not too difficult."],answer:3}
+]},
+{id:"g2-2026-1-rB",exam:"g2-2026-1",title:"The Humboldt Brothers",format:"article",paragraphs:[
+`Alexander and Wilhelm von Humboldt were born in the late eighteenth century in what is now Germany into a wealthy family. When Alexander was just a child, their father passed away. Even before his death, their parents wanted to ensure that their sons received a good education. Following his death, the brothers were raised mainly by their mother, who held strict and serious religious beliefs. She took charge of their education, hiring famous educators and experts in various fields to tutor them. The brothers' education covered many academic subjects, such as mathematics, languages, history, and economics.`,
+`The younger of the two, Alexander, had been deeply interested in adventure since early childhood. The money he received after his mother's death made his dream of traveling to South America come true. He spent several years there studying plants, animals, and the natural features of the land. Alexander wrote books about what he had learned there after the trip. One of his most famous books is Kosmos, in which he tried to explain how everything in the natural world worked and how things were connected to each other.`,
+`On the other hand, Wilhelm's passion was education and language. He served as the education director of the Ministry of the Interior in Prussia and helped found a university. The proposal he wrote for the university has influenced the German university system ever since. He is also known for his studies of language. He considered language to be something whose structure and character reflected the culture and individuality of its speakers. According to him, language was not just a collection of words but a means that allowed people to perceive the world.`,
+`It is clear that the environment in which the Humboldt brothers grew up gave them opportunities to achieve something with a lasting impact. They enjoyed a life that not everyone could have, growing up around great leaders, scientists, and writers. Their wealthy background gave them early access to quality education and rich intellectual opportunities. These experiences helped shape ideas that continue to influence society today. While not many people in the world may know their names, many people have indirectly received benefits from their work.`
+],questions:[
+{num:27,q:"To provide a great education for the Humboldt brothers, their mother",choices:["took them to Berlin to learn languages through their travels.","chose to send them to a famous school for wealthy families.","arranged private lessons with academic experts for them.","had their own parents decide what the brothers should study."],answer:2},
+{num:28,q:"What made it possible for Alexander von Humboldt to travel to South America?",choices:["The money left to him after his mother passed away.","The sales of the book he wrote about the natural world.","An invitation from his brother to travel to new places.","Support given by a group of scientists in South America."],answer:0},
+{num:29,q:"What did Wilhelm von Humboldt believe about language?",choices:["It developed in similar ways across different cultures and societies.","It reflected both the German cultural background and educational systems.","It was a tool that helped individuals see and understand the world around them.","It was closely related to education and played a role in creating university systems."],answer:2},
+{num:30,q:"What is one reason the Humboldt brothers could focus on their achievements?",choices:["Their childhood provided them with access to knowledge and learning.","Their jobs were flexible enough to allow them a lot of free time for research.","They had a lot of volunteer workers who were willing to work for them.","They worked with teams of several great assistants on each project."],answer:0},
+{num:31,q:"Which of the following statements is true?",choices:["Alexander finished writing a book about the functions of nature before he went on a journey.","The Humboldt brothers desired to become rich and chose their own study subjects accordingly.","The Humboldts' father wanted to teach them piano himself and took steps to make it happen.","Wilhelm wrote a proposal that has had a great impact on the German university system."],answer:3}
+]},
+{id:"p1-2025-3-rA",exam:"p1-2025-3",title:"Protecting Plants",format:"article",paragraphs:[
+`In order to satisfy global food demand, hundreds of millions of tons of wheat, corn, and other crops are produced annually worldwide. This level of production has only been achieved through modern agriculture's increasing reliance on chemical pesticides to protect crops from insects that feed on plants and microbial pathogens such as bacteria and fungi. These pests can impair plant growth and lead to significantly reduced crop yields. Pesticides have made large-scale crop production possible, but some are also known to harm the environment or pose risks to human health. Pests also develop resistance to pesticides, especially when the pesticides are used in large amounts, so researchers are constantly looking for alternative crop-protection methods.`,
+`A promising new approach to crop protection is the concept of induced resistance. This works by activating plants' natural defenses, which range from destroying pathogen-infected cells to releasing toxins to kill insects. Induced resistance can be achieved through a process known as defense priming, which involves applying stress to plants to stimulate a weak defense response. This prepares the plants to recognize and react strongly to threats in the future. Essentially, this "vaccinates" plants against pests in much the same way as human vaccines protect people against diseases such as influenza. Unlike most human vaccines, however, this method can protect plants against several pests at the same time. Furthermore, researchers have found that the protection can even be carried into the next generation, although the genetic mechanism by which this occurs has yet to be determined.`,
+`Induced resistance is considered to be very promising, but researchers caution that it has limitations. One is that diverting plants' resources toward defense can lead to reduced growth, which affects crop yields. Also, while induced resistance provides broader protection than most human vaccines, it cannot totally protect the plants. According to one biologist, "Induced resistance is the result of a complex network of developmental and environmental pathways in the plant." She pointed out that using induced resistance effectively was not as simple as introducing a gene for a specific characteristic or using a pesticide with a particular action. She added that many aspects needed to be just right for this method to work, including the growing conditions and agricultural methods used. However, there is hope that when combined with other forms of natural crop protection, induced resistance can help minimize the need for pesticides and make agriculture more sustainable.`
+],questions:[
+{num:25,q:"Which of the following is true based on the first paragraph?",choices:["Despite the widespread use of chemical pesticides, modern agriculture is unable to produce enough crops to feed the world's population.","Although pesticides have been shown by research to be safe for humans, their negative reputation has led to their use being restricted.","Despite the positive role of pesticides in food production, scientists are attempting to find different ways to protect crops.","Although pesticides are an effective way to reduce damage caused by pests, they can also lead to reduced crop yields."],answer:2},
+{num:26,q:"According to the author of the passage, induced resistance",choices:["has proved effective at killing pathogens that enter plant cells but is unable to protect plants against insects and other external pests.","helps plants defend themselves against pests in a similar way to how human vaccines work but has a broader effect.","works for the lifetime of a plant just as vaccines do for humans but is not passed on to the plant's offspring because it has no genetic basis.","works well in most cases but can sometimes cause damage to plants because of the stress it causes them."],answer:1},
+{num:27,q:"What did one biologist say about induced resistance?",choices:["There is a need for further research into it because researchers have yet to prove that it works in the field.","There is a reluctance to use it because attempts to switch to other kinds of natural crop-protection methods have been unsuccessful.","It is a complicated process, so many factors have to be carefully balanced for it to be used successfully.","It will only work if it is combined with the use of pesticides, so it will fail to make agriculture sustainable in the long term."],answer:2}
+]},
+{id:"p1-2025-3-rB",exam:"p1-2025-3",title:"The Haymarket Affair",format:"article",paragraphs:[
+`On May 3, 1886, at least two striking workers were killed by the police at a demonstration in Chicago. Angered by the deaths, labor rights activists organized a gathering for the next day at Haymarket Square. Many thousands of flyers printed not only in English but also in German for German-speaking immigrant workers were distributed. On May 4, a few thousand people attended, one of them being the Chicago mayor there to ensure the protest passed peacefully. For the most part, it did just that. Convinced that all was in order, he left early. However, as the event came to a close with passionate speeches, violence erupted when the police tried to break it up. Someone threw a homemade dynamite bomb, and in the following chaos, guns were fired. A number of police officers and attendees were killed.`,
+`The Haymarket Affair, as the incident and its aftermath are often called, did not occur in a vacuum. Industrialization had increased in the nineteenth century. Chicago became a center for activists concerned about workers' rights in factories, shipyards, and mills. Some pro-worker groups were radical, some were socialist, while others were less politically oriented. They all, however, wanted protection for workers against what they saw as profit-seeking employers intent on exploiting workers. While issues such as child labor and low wages were all worthy of attention, the movement's main rallying cry was a demand to limit working hours to eight a day. The state of Illinois had introduced legislation in the 1860s that was intended to do that. However, according to Professor William J. Adelman, one obstacle to its success was a lack of strict enforcement. This gave employers room to force employees, often poor immigrants, to sign contracts agreeing to longer working days.`,
+`The May 4 incident provoked a strong response from some newspapers, which whipped up public anger and claimed further bombings were planned. The authorities, who felt compelled to act, detained well-known radicals. Eight men were charged in connection with the bombing, and in August, the jury returned with its verdict: guilty. Even though there were concerns about jury bias, a lack of evidence, and the fact that some of the defendants had not even attended the Haymarket gathering, most of the men were given the death penalty. Four of them were hanged the following year. According to Adelman, the trial ranked as "one of the most notorious in American history."`,
+`In the early 1890s, the governor of Illinois reviewed the court proceedings and documents, and he concluded that the trial had been unfair. The surviving men were pardoned and released from prison, a decision that was condemned by some industrialists and sections of the media. Although the governor's ruling came too late for those men who had lost their lives, the Haymarket Affair exposed the social and economic divisions that were commonplace at the time and became a symbol for many modern-day labor leaders and activists. Change did not come quickly, but the incident and its aftermath contributed to important labor reforms and greater recognition of workers' rights.`
+],questions:[
+{num:28,q:"According to the passage, the mayor of Chicago",choices:["made sure that police officers who had been at the previous day's demonstration would not be on duty for the gathering in Haymarket Square.","hoped that the number of participants for such an important event would be greater than the actual number of people who attended on May 4.","realized that as the final speeches became more passionate, he had no choice but to give the police permission to end the gathering using force.","believed that because the proceedings had generally passed without incident, there were unlikely to be any major problems for the remainder of the protest."],answer:3},
+{num:29,q:"Which of the following statements best describes the opinion given by Professor William J. Adelman in the second paragraph?",choices:["Because employers were focused on profit, it was unreasonable to expect them to support labor rights groups, especially those with socialist tendencies.","Legislative efforts would have been more successful had the state focused on preventing child labor rather than limiting working hours.","Because immigrant workers were willing to work longer hours than other workers, they were being blamed for the failure to get legislation passed.","The law that the state of Illinois had put in place to restrict working hours failed because companies were not being forced to adhere to it."],answer:3},
+{num:30,q:"What does the author of the passage suggest about the events surrounding the trial?",choices:["There was considerable pressure to arrest people and conclude the trial, even though doubts emerged about the defendants' direct involvement in the bombing.","Adelman's criticism of the trial proceedings does not take into account the fact that the defendants were planning bomb attacks at other demonstrations.","Although the arrested men were probably innocent, the actions of the police were justified because of the number of people who had been killed on May 4.","Some of the defendants were more directly involved in the bombing than others, so the court was correct to make such a distinction when it sentenced them."],answer:0},
+{num:31,q:"What is one reason the Haymarket Affair is considered significant?",choices:["It is a reminder that powerful industrialists should not be allowed to influence courts to decrease the punishment for companies that break labor laws.","It is used to show that while media articles sometimes portray labor disputes inaccurately, the media also has the power to correct its mistakes.","It is viewed as a turning point in the history of the labor movement because it ultimately helped improve the situation for those who lacked rights.","It proved that most social and economic divisions would always remain despite the efforts of many activists to bring about equality for all people."],answer:2}
+]},
+{id:"p1-2026-1-rA",exam:"p1-2026-1",title:"Uruk",format:"article",paragraphs:[
+`The ancient settlement of Uruk was located in a fertile delta between the Tigris and Euphrates rivers in the region of Sumer, in what is now southern Iraq. Uruk began life as a village. However, toward the end of the fourth millennium BC, it had developed to such an extent that some historians consider it the world's first city. Behind this remarkable growth were several factors, including technological advancements that increased agricultural efficiency, such as the construction of irrigation canals to funnel water to fields and orchards. These advances not only allowed Uruk to support a growing population but also to create a surplus, which could then be traded. Expansion continued, and by the third millennium BC, Uruk was thriving as a Sumerian cultural and religious center, a military power, and the hub of a trade network.`,
+`As Uruk grew, it helped shape the political and cultural landscape of the Sumer region, influencing other cities that developed around the same period. Various other developments helped Uruk evolve into the sophisticated city it became, including its early use of cuneiform script. The script was mainly written on clay tablets, many of which survive to this day. In its early form, it was relatively simple, with pictures representing goods, but it allowed for rudimentary record-keeping. The writing system gradually became more sophisticated and was used for accounting and general administrative matters, which helped facilitate the governance of the increasingly complex city. Over time, the script was used in the Sumer region to keep records in fields such as economics, politics, and religion.`,
+`However, Uruk's dominant position was not to last forever. Uruk had competed with neighboring Sumerian cities for hundreds of years, leaving them all vulnerable to forces from other regions. In the latter half of the third millennium BC, the Akkadians conquered much of Sumer. Despite this conquest, Uruk's religious districts were respected and protected, and after Akkadian rule came to an end, a renaissance of Sumerian culture occurred. Although later conflicts and invasions meant that Uruk would not return to its earlier heights, it remained an important city for many centuries to come. Archaeological excavations have revealed an immense city wall, sculptures, artworks, large stone buildings decorated with mosaics, and numerous pyramid-like structures called ziggurats that were topped with temples — all of which point to the historical significance of Uruk.`
+],questions:[
+{num:25,q:"What does the author of the passage say about Uruk's development?",choices:["Rapid progress would have been possible even without the technological advances that increased agricultural efficiency.","One important characteristic was its ability to produce more food than it needed, which allowed for more rapid change to occur.","The construction of canals for agricultural use could not keep up with the needs of a growing population.","It lost out on the most profitable trade deals because it reserved too much of its crop harvests for its own population."],answer:1},
+{num:26,q:"What is one thing we learn about the cuneiform script?",choices:["The benefits its use provided were not enough to enable Uruk to stay ahead of rival cities.","Although it had uses that aided development in Uruk, it was less suited to complex bureaucratic tasks.","It was first developed for religious purposes but was later adopted for use in commerce and government.","It provided Uruk with a means to help manage the administration of its increasingly complex society."],answer:3},
+{num:27,q:"Which of the following statements is true, based on the final paragraph?",choices:["Even though the Sumer region was attacked and defeated by outside forces, the religious heritage of Uruk was not destroyed.","Uruk borrowed some of its religious architecture and artistic techniques from neighboring cities in Sumer.","The Akkadians had to destroy much of the wall and stone buildings in order to defeat Uruk.","Uruk's decline can be attributed to the fact that neighboring Sumerian cities created alliances with the Akkadians."],answer:0}
+]},
+{id:"p1-2026-1-rB",exam:"p1-2026-1",title:"Animal Uplift",format:"article",paragraphs:[
+`While the concept of artificially increasing animal intelligence through technology once seemed like science fiction, recent advances suggest it may be achievable. One promising approach for doing so is genetic manipulation. For instance, in 2014, researchers discovered that a human gene called FOXP2 was related to acquiring language skills in humans. When mice were genetically altered to produce it, they were able to learn a route through a maze much more rapidly than their unmodified counterparts, indicating that the gene had significantly enhanced their memory, which is an essential component of intelligence. This research is preliminary, however, and intelligence depends on a multitude of genes, so significant technical and ethical hurdles must be overcome before such advancements can be responsibly applied.`,
+`An aspect of animal uplift that needs to be considered is the possibility of unintended outcomes. One experiment compared fish with larger brains that were bred together to fish with smaller brains that were bred together. The young of the larger-brained fish tended to have even bigger brains, and the babies' performance on cognitive tests was superior to that of fish with smaller brains. However, the researchers also observed that these fish produced young that had smaller digestive systems, and this in turn seems to have led them to produce fewer offspring. This is likely due to the fact that larger brains require substantially more energy. As this experiment indicates, trying to boost intelligence may disrupt other physical attributes, leading to consequences that extend beyond the individual animals to entire populations.`,
+`Furthermore, opponents of animal uplift point out that the process would likely involve surgical procedures on healthy animals. There would almost certainly be psychological consequences as well, and an uplifted animal's existence might well be completely transformed. A mouse, whose life would normally be a simple matter of survival, could instead be thrust into a confusing, possibly terrifying awareness of how brief its lifespan is and how little control it has over its environment. There is also the issue of whether making such radical alterations to an animal's biology could ever be considered ethical, since it would be impossible for the creature to give consent beforehand, especially since the procedures would probably not be reversible.`,
+`George Dvorsky, chairperson of the Institute for Ethics and Emerging Technologies, however, argues that withholding animal uplift is itself unethical. Animals have long been sacrificed as test subjects during the creation of new surgical procedures or the development of medicines that have increased human life expectancy, and if humans artificially increase our own intelligence, animals will likely be sacrificed for that as well. According to Dvorsky, in light of increased awareness of animal rights and given the tremendous role that animals have played in improving human existence, withholding advances that could improve their intelligence would be just as unethical as withholding them from a group of humans who lack sufficient wealth to afford them. While the ability to uplift animals would have undeniable benefits, it is also true that we face an ethical dilemma when altering another species. Clearly, there are difficult decisions about animal uplift that need to be made.`
+],questions:[
+{num:28,q:"What is one thing that we learn about the research into the FOXP2 gene?",choices:["Since it only had a minor effect on the mice's memory, it cannot really be said to have improved their overall intelligence.","Although it affected one element of the mice's intelligence, it is just an early step in what will most likely be a complicated process.","It demonstrated that the way that mice communicated with each other was more sophisticated than had previously been believed.","It indicates that mice may actually have a form of intelligence that researchers were not aware of in the past."],answer:1},
+{num:29,q:"What does the fish experiment indicate about attempts at animal uplift?",choices:["There are limits to how intelligent animals can become, and no amount of breeding will ever be able to overcome them.","It is possible that an attempt to increase animal intelligence will actually have the opposite of its intended effect.","Attempts to increase an animal's intelligence could interfere with other important aspects of the animal's biology.","While it is possible to slightly increase animal intelligence, it is not likely that it will be inherited by an animal's offspring."],answer:2},
+{num:30,q:"One argument against animal uplift that is presented in the third paragraph is that",choices:["it should not be carried out because it is impossible for animals to agree to what is going to happen to them.","it could bring about significant changes in animal behavior that could, in turn, have negative effects on the environment.","there are likely to be more risks in performing operations on animals' brains due to our lack of knowledge about how they function.","there is a significant risk that the effects of the procedure could reduce the survival instincts of animals that receive it."],answer:0},
+{num:31,q:"What does George Dvorsky believe about animal uplift?",choices:["Humans need to develop better types of surgical procedures so that we do not harm animals when trying to uplift them.","It is likely that the same medical advances that are used to uplift animals will also help them to live longer, healthier lives.","Humans should develop the technology necessary for uplifting animals before we consider whether it is right to do so or not.","If humans use animals in the process of increasing our own intelligence, that would increase our obligation to uplift them."],answer:3}
+]}
+];
+
+/* =========================================================
+   BUILD UNIFIED GROUPS
+   kind: 'vocab' | 'fill' | 'reading'
+   each group: {id, kind, kyu, examLabel, title, format, meta, paragraphs, items:[{num,q,choices,answer}]}
+   ========================================================= */
+function buildGroups(){
+  const groups = [];
+  VOCAB.forEach(v=>{
+    groups.push({
+      id:v.id, kind:"vocab", kyu:EXAMS[v.exam].kyu, examLabel:EXAMS[v.exam].label,
+      title:null, paragraphs:[v.text],
+      items:[{num:v.num, choices:v.choices, answer:v.answer}]
+    });
+  });
+  FILL.forEach(f=>{
+    groups.push({
+      id:f.id, kind:"fill", kyu:EXAMS[f.exam].kyu, examLabel:EXAMS[f.exam].label,
+      title:f.title, paragraphs:f.paragraphs.slice(),
+      items:f.blanks.map(b=>({num:b.num, choices:b.choices, answer:b.answer}))
+    });
+  });
+  READING.forEach(r=>{
+    groups.push({
+      id:r.id, kind:"reading", kyu:EXAMS[r.exam].kyu, examLabel:EXAMS[r.exam].label,
+      title:r.title, format:r.format, meta:r.meta||null, paragraphs:r.paragraphs.slice(),
+      items:r.questions.map(q=>({num:q.num, q:q.q, choices:q.choices, answer:q.answer}))
+    });
+  });
+  return groups;
+}
+const ALL_GROUPS = buildGroups();
+const GROUP_BY_ID = {}; ALL_GROUPS.forEach(g=>GROUP_BY_ID[g.id]=g);
+function itemUid(groupId, num){ return groupId+"#"+num; }
+
+/* =========================================================
+   PERSISTENCE
+   ========================================================= */
+const LS_KEY = "eikenReadingLab_v1";
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return {kyuFilter:"all", stats:{vocab:{c:0,t:0},fill:{c:0,t:0},reading:{c:0,t:0}}, wrong:{}, theme:null};
+}
+function saveStore(){ localStorage.setItem(LS_KEY, JSON.stringify(store)); }
+let store = loadStore();
+if(!store.stats) store.stats = {vocab:{c:0,t:0},fill:{c:0,t:0},reading:{c:0,t:0}};
+if(!store.wrong) store.wrong = {};
+if(!store.kyuFilter) store.kyuFilter = "all";
+
+function recordAnswer(kind, uid, correct){
+  if(!store.stats[kind]) store.stats[kind] = {c:0,t:0};
+  store.stats[kind].t++;
+  if(correct) store.stats[kind].c++;
+  if(correct) delete store.wrong[uid];
+  else store.wrong[uid] = true;
+  saveStore();
+}
+function wrongCount(){ return Object.keys(store.wrong).length; }
+
+/* =========================================================
+   SHUFFLE HELPERS
+   ========================================================= */
+function shuffled(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function shuffleItemChoices(item){
+  const order = shuffled([0,1,2,3]);
+  const choices = order.map(i=>item.choices[i]);
+  const answer = order.indexOf(item.answer);
+  return Object.assign({}, item, {choices, answer});
+}
+
+/* =========================================================
+   QUEUE BUILDING per mode
+   returns array of {group, items} where items already choice-shuffled
+   ========================================================= */
+function kyuMatch(g){ return store.kyuFilter==="all" || g.kyu===store.kyuFilter; }
+
+function buildQueue(mode){
+  let base;
+  if(mode==="review"){
+    base = ALL_GROUPS.map(g=>{
+      const items = g.items.filter(it=>store.wrong[itemUid(g.id,it.num)]);
+      return {group:g, items};
+    }).filter(x=>x.items.length>0 && kyuMatch(x.group));
+  } else {
+    const kindMap = {vocab:"vocab", fill:"fill", reading:"reading"};
+    base = ALL_GROUPS
+      .filter(g=> mode==="mixed" ? true : g.kind===kindMap[mode])
+      .filter(kyuMatch)
+      .map(g=>({group:g, items:g.items.slice()}));
+  }
+  base = shuffled(base);
+  // shuffle choice order within each item for replay value
+  base = base.map(x=>({group:x.group, items:shuffled(x.items).map(shuffleItemChoices)}));
+  if(mode==="mixed"){
+    // keep whole groups together, but stop once ~20 individual questions are queued
+    const capped = [];
+    let count = 0;
+    for(const x of base){
+      if(count>=20) break;
+      capped.push(x);
+      count += x.items.length;
+    }
+    base = capped;
+  }
+  return base;
+}
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let quiz = null; // {mode, queue, gi, ii, score, total, answered:bool, selected:idx, log:[]}
+let el = document.getElementById("app");
+
+function startQuiz(mode){
+  const queue = buildQueue(mode);
+  if(queue.length===0){
+    alert("この条件では問題がありません。級の選択を変えてみてください。");
+    return;
+  }
+  quiz = {mode, queue, gi:0, ii:0, score:0, total:0, answered:false, selected:-1, log:[]};
+  renderQuiz();
+}
+
+function currentGroupItem(){
+  const g = quiz.queue[quiz.gi];
+  return {group:g.group, item:g.items[quiz.ii], allItems:g.items};
+}
+
+function totalItemsInQueue(){
+  return quiz.queue.reduce((s,x)=>s+x.items.length,0);
+}
+function itemsBeforeCurrentGroup(){
+  let s=0; for(let i=0;i<quiz.gi;i++) s+=quiz.queue[i].items.length; return s;
+}
+
+/* =========================================================
+   RENDER: HOME
+   ========================================================= */
+function pct(c,t){ return t? Math.round(c/t*100) : 0; }
+
+function renderHome(){
+  const s = store.stats;
+  const totalC = s.vocab.c+s.fill.c+s.reading.c;
+  const totalT = s.vocab.t+s.fill.t+s.reading.t;
+  const wc = wrongCount();
+  const kyuLabel = store.kyuFilter==="all" ? "2級・準1級" : (store.kyuFilter==="2"?"2級":"準1級");
+
+  el.innerHTML = `
+    <div class="home">
+      <div class="hero">
+        <div class="eyebrow">EIKEN READING LAB</div>
+        <h1 class="serif">英検リーディング特訓</h1>
+        <p>2級・準1級の過去問から、語彙・空所補充・内容一致を毎日コツコツ。読解力を底上げしよう。</p>
+        <div class="stat-row">
+          <div class="stat"><b>${totalT}</b><span>これまでの解答数</span></div>
+          <div class="stat"><b>${pct(totalC,totalT)}%</b><span>通算正答率</span></div>
+          <div class="stat"><b>${wc}</b><span>復習待ち</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">対象の級</div>
+        <div class="kyu-toggle">
+          <button data-kyu="all" class="${store.kyuFilter==='all'?'active':''}">両方</button>
+          <button data-kyu="2" class="${store.kyuFilter==='2'?'active':''}">2級</button>
+          <button data-kyu="p1" class="${store.kyuFilter==='p1'?'active':''}">準1級</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">トレーニングを選ぶ</div>
+        <div class="mode-grid" style="margin-top:8px;">
+          <button class="mode-card" data-mode="mixed">
+            <span class="badge">おすすめ</span>
+            <span class="icon">📖</span>
+            <h3>総合リーディング演習</h3>
+            <p>語彙・空所補充・内容一致をランダムに20問。本番と同じ感覚で読解力を鍛える。</p>
+          </button>
+          <button class="mode-card small" data-mode="vocab">
+            <span class="icon">🔤</span>
+            <h3>語彙（大問1）</h3>
+            <p>短文の空所に合う単語を選ぶ</p>
+            <span class="count">${VOCAB.filter(v=>store.kyuFilter==='all'||EXAMS[v.exam].kyu===store.kyuFilter).length}問</span>
+          </button>
+          <button class="mode-card small" data-mode="fill">
+            <span class="icon">📝</span>
+            <h3>空所補充（大問2）</h3>
+            <p>長文の空所を文脈から推測</p>
+            <span class="count">${FILL.filter(f=>store.kyuFilter==='all'||EXAMS[f.exam].kyu===store.kyuFilter).reduce((s,f)=>s+f.blanks.length,0)}問</span>
+          </button>
+          <button class="mode-card" data-mode="reading">
+            <span class="icon">🧩</span>
+            <h3>内容一致（大問3）</h3>
+            <p>メール・説明文・エッセイを読んで設問に答える、最も配点の高いパート。集中的に練習しよう。</p>
+          </button>
+          <button class="mode-card ${wc===0?'disabled':''}" data-mode="review" ${wc===0?'disabled':''}>
+            <span class="icon">🩹</span>
+            <h3>苦手を復習する</h3>
+            <p>${wc===0 ? "間違えた問題がここに貯まります。まずは他のモードに挑戦してみよう。" : `過去に間違えた ${wc} 問だけを解き直す`}</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-panel">
+        <div class="section-label">分野別 正答率（${kyuLabel}含む全記録）</div>
+        ${["vocab","fill","reading"].map(k=>{
+          const label = k==="vocab"?"語彙":k==="fill"?"空所補充":"内容一致";
+          const st = s[k];
+          return `<div class="stat-line"><div class="lbl">${label}</div><div class="bar"><i style="width:${pct(st.c,st.t)}%"></i></div><div class="pct">${pct(st.c,st.t)}%</div></div>`;
+        }).join("")}
+      </div>
+
+      <div class="footer-note">全問、実際の英検2級・準1級 過去問（リーディング大問1〜3）から出題<br>解答は自動保存されます。同じURLを開けば続きから。</div>
+    </div>
+  `;
+
+  el.querySelectorAll(".kyu-toggle button").forEach(b=>{
+    b.onclick = ()=>{ store.kyuFilter = b.dataset.kyu; saveStore(); renderHome(); };
+  });
+  el.querySelectorAll(".mode-card").forEach(b=>{
+    if(b.disabled) return;
+    b.onclick = ()=> startQuiz(b.dataset.mode);
+  });
+}
+
+/* =========================================================
+   RENDER: QUIZ
+   ========================================================= */
+function modeLabel(mode){
+  return {vocab:"語彙",fill:"空所補充",reading:"内容一致",mixed:"総合リーディング演習",review:"苦手復習"}[mode];
+}
+function kindLabel(kind){
+  return {vocab:"語彙",fill:"空所補充",reading:"内容一致"}[kind];
+}
+
+function tokenize(text, currentNum, answeredMap, prefillMap){
+  // splits text on ⟦N⟧ tokens, returns HTML string
+  prefillMap = prefillMap || {};
+  return text.replace(/⟦(\d+)⟧/g, (m, numStr)=>{
+    const num = parseInt(numStr,10);
+    const ans = answeredMap[num];
+    if(ans){
+      const cls = ans.correct ? "correct" : "wrong";
+      return `<span class="blank-token filled ${cls}">${escapeHtml(ans.label)}</span>`;
+    }
+    if(prefillMap[num]!==undefined){
+      return `<span class="blank-token filled">${escapeHtml(prefillMap[num])}</span>`;
+    }
+    if(num===currentNum){
+      return `<span class="blank-token current">( ${num} )</span>`;
+    }
+    return `<span class="blank-token">( ${num} )</span>`;
+  });
+}
+function escapeHtml(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function nl2br(s){
+  return escapeHtml(s).replace(/\n/g,"<br>");
+}
+
+function renderQuiz(){
+  const {group, item} = currentGroupItem();
+  const doneInQueue = itemsBeforeCurrentGroup() + quiz.ii;
+  const totalQ = totalItemsInQueue();
+
+  // build answered map for this group (items in this group already answered, from quiz.log)
+  const answeredMap = {};
+  quiz.log.forEach(l=>{
+    if(l.groupId===group.id){
+      answeredMap[l.num] = {label:l.item.choices[l.item.answer], correct:l.correct};
+    }
+  });
+
+  let passageHtml = "";
+  if(group.kind==="vocab"){
+    // sentence shown inside question card itself; no separate passage panel
+  } else if(group.kind==="fill"){
+    // blanks that exist in the full passage but aren't being asked this session
+    // (only happens in 苦手復習 mode) get pre-filled with their correct word.
+    const askedNums = new Set(quiz.queue[quiz.gi].items.map(it=>it.num));
+    const prefillMap = {};
+    group.items.forEach(it=>{
+      if(!askedNums.has(it.num) && answeredMap[it.num]===undefined){
+        prefillMap[it.num] = it.choices[it.answer];
+      }
+    });
+    passageHtml = `
+      <div class="passage-card">
+        <div class="passage-kicker">
+          <span class="tag kyu">${group.kyu==='2'?'2級':'準1級'}</span>
+          <span class="tag">${group.examLabel}</span>
+          <span class="tag">空所補充</span>
+        </div>
+        <h3 class="passage-title serif">${escapeHtml(group.title)}</h3>
+        <div class="passage-text">
+          ${group.paragraphs.map(p=>`<p>${tokenize(escapeHtml(p), item.num, answeredMap, prefillMap)}</p>`).join("")}
+        </div>
+      </div>`;
+  } else if(group.kind==="reading"){
+    let metaHtml = "";
+    if(group.format==="email" && group.meta){
+      metaHtml = `<div class="mail-meta">
+        <div><span>From:</span> ${escapeHtml(group.meta.from)}</div>
+        <div><span>To:</span> ${escapeHtml(group.meta.to)}</div>
+        <div><span>Date:</span> ${escapeHtml(group.meta.date)}</div>
+        <div><span>Subject:</span> ${escapeHtml(group.meta.subject)}</div>
+      </div>`;
+    }
+    passageHtml = `
+      <div class="passage-card">
+        <div class="passage-kicker">
+          <span class="tag kyu">${group.kyu==='2'?'2級':'準1級'}</span>
+          <span class="tag">${group.examLabel}</span>
+          <span class="tag">内容一致</span>
+        </div>
+        <h3 class="passage-title serif">${escapeHtml(group.title)}</h3>
+        ${metaHtml}
+        <div class="passage-text">
+          ${group.paragraphs.map(p=>`<p>${escapeHtml(p)}</p>`).join("")}
+        </div>
+      </div>`;
+  }
+
+  let questionHtml;
+  if(group.kind==="vocab"){
+    questionHtml = `
+      <div class="question-card">
+        <div class="passage-kicker" style="margin-bottom:10px;">
+          <span class="tag kyu">${group.kyu==='2'?'2級':'準1級'}</span>
+          <span class="tag">${group.examLabel}</span>
+          <span class="tag">語彙</span>
+        </div>
+        <div class="instr">空所に入る最も適切な語句を選びましょう。</div>
+        <div class="qno">Q${item.num}</div>
+        <div class="qtext">${tokenize(escapeHtml(group.paragraphs[0]), item.num, {}).replace(/\n/g,"<br>")}</div>
+        ${renderChoices(item)}
+        <div class="feedback" id="feedback"></div>
+      </div>`;
+  } else if(group.kind==="fill"){
+    questionHtml = `
+      <div class="question-card">
+        <div class="instr">文脈に最も合う語句を選びましょう。</div>
+        <div class="qno">Q${item.num}</div>
+        ${renderChoices(item)}
+        <div class="feedback" id="feedback"></div>
+      </div>`;
+  } else {
+    questionHtml = `
+      <div class="question-card">
+        <div class="instr">本文の内容に最も合う答えを選びましょう。</div>
+        <div class="qno">Q${item.num}</div>
+        <div class="qtext">${escapeHtml(item.q)}</div>
+        ${renderChoices(item)}
+        <div class="feedback" id="feedback"></div>
+      </div>`;
+  }
+
+  el.innerHTML = `
+    <div class="topbar">
+      <button class="back" id="closeQuiz">✕</button>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>${modeLabel(quiz.mode)}</span><span>${doneInQueue+1} / ${totalQ}</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${(doneInQueue)/totalQ*100}%"></div></div>
+      </div>
+      <div class="score-chip">${quiz.score}/${quiz.total}</div>
+    </div>
+    <div class="quiz-body">
+      ${passageHtml}
+      ${questionHtml}
+    </div>
+    <div class="bottom-bar"><div class="inner"><button class="next-btn" id="nextBtn">次へ</button></div></div>
+  `;
+
+  document.getElementById("closeQuiz").onclick = ()=>{
+    if(confirm("演習を終了してホームに戻りますか？")){ quiz=null; renderHome(); }
+  };
+  el.querySelectorAll(".choice").forEach(btn=>{
+    btn.onclick = ()=> selectChoice(parseInt(btn.dataset.idx,10));
+  });
+  const nb = document.getElementById("nextBtn");
+  if(nb) nb.onclick = advance;
+}
+
+function renderChoices(item){
+  const marks = ["①","②","③","④"];
+  return `<div class="choices">
+    ${item.choices.map((c,i)=>`
+      <button class="choice" data-idx="${i}">
+        <span class="num">${marks[i]}</span>
+        <span>${escapeHtml(c)}</span>
+      </button>`).join("")}
+  </div>`;
+}
+
+function selectChoice(idx){
+  if(quiz.answered) return;
+  const {group, item} = currentGroupItem();
+  quiz.answered = true;
+  quiz.selected = idx;
+  const correct = idx===item.answer;
+  quiz.total++;
+  if(correct) quiz.score++;
+  const uid = itemUid(group.id, item.num);
+  recordAnswer(group.kind, uid, correct);
+  quiz.log.push({groupId:group.id, num:item.num, item, correct});
+
+  el.querySelectorAll(".choice").forEach((btn,i)=>{
+    btn.disabled = true;
+    if(i===item.answer) btn.classList.add("correct");
+    else if(i===idx) btn.classList.add("wrong");
+    else btn.classList.add("dim");
+  });
+
+  const fb = document.getElementById("feedback");
+  fb.classList.add("show", correct?"ok":"ng");
+  fb.innerHTML = correct
+    ? `<b>正解！</b> よくできました。`
+    : `<b>不正解。</b> 正解は「${escapeHtml(item.choices[item.answer])}」でした。`;
+
+  // update inline blank token (fill passage or vocab sentence)
+  if(group.kind==="fill" || group.kind==="vocab"){
+    document.querySelectorAll(".blank-token.current").forEach(tokenEl=>{
+      tokenEl.textContent = item.choices[item.answer];
+      tokenEl.classList.remove("current");
+      tokenEl.classList.add("filled", correct?"correct":"wrong");
+    });
+  }
+
+  document.getElementById("nextBtn").classList.add("show");
+  document.querySelector(".score-chip").textContent = `${quiz.score}/${quiz.total}`;
+}
+
+function advance(){
+  const g = quiz.queue[quiz.gi];
+  quiz.answered = false; quiz.selected = -1;
+  if(quiz.ii < g.items.length-1){
+    quiz.ii++;
+  } else if(quiz.gi < quiz.queue.length-1){
+    quiz.gi++; quiz.ii = 0;
+  } else {
+    renderResults();
+    return;
+  }
+  renderQuiz();
+  window.scrollTo(0,0);
+}
+
+/* =========================================================
+   RENDER: RESULTS
+   ========================================================= */
+function renderResults(){
+  const p = pct(quiz.score, quiz.total);
+  const byKind = {vocab:{c:0,t:0},fill:{c:0,t:0},reading:{c:0,t:0}};
+  quiz.log.forEach(l=>{
+    const k = GROUP_BY_ID[l.groupId].kind;
+    byKind[k].t++; if(l.correct) byKind[k].c++;
+  });
+  let msg;
+  if(p>=90) msg = "見事な正答率！この調子でどんどん進めよう。";
+  else if(p>=70) msg = "よく読めています。間違えた問題は「苦手を復習する」で仕上げよう。";
+  else if(p>=50) msg = "半分以上正解。焦らず、間違えた問題を復習して定着させよう。";
+  else msg = "今日はここからがスタート。同じ問題は「苦手を復習する」で何度でも解き直せます。";
+
+  const wc = wrongCount();
+
+  el.innerHTML = `
+    <div class="topbar">
+      <button class="back" id="closeQuiz">✕</button>
+      <div class="progress-wrap"><div class="progress-label"><span>結果</span><span>${modeLabel(quiz.mode)}</span></div></div>
+    </div>
+    <div class="results">
+      <div class="ring" style="--pct:${p}"><div class="num">${p}<span style="font-size:16px;">%</span></div><div class="sub">${quiz.score} / ${quiz.total} 問正解</div></div>
+      <h2 class="serif">おつかれさま！</h2>
+      <div class="msg">${msg}</div>
+      <div class="breakdown">
+        <div class="section-label">今回の内訳</div>
+        ${["vocab","fill","reading"].map(k=>{
+          const label = k==="vocab"?"語彙":k==="fill"?"空所補充":"内容一致";
+          const st = byKind[k];
+          if(st.t===0) return "";
+          return `<div class="stat-line"><div class="lbl">${label}</div><div class="bar"><i style="width:${pct(st.c,st.t)}%"></i></div><div class="pct">${st.c}/${st.t}</div></div>`;
+        }).join("")}
+      </div>
+      <div class="actions">
+        ${wc>0 ? `<button class="btn review" id="toReview">苦手 ${wc} 問を復習する</button>` : ""}
+        <button class="btn primary" id="retry">もう一度（新しい問題で）</button>
+        <button class="btn ghost" id="toHome">ホームに戻る</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("closeQuiz").onclick = ()=>{ quiz=null; renderHome(); };
+  document.getElementById("toHome").onclick = ()=>{ quiz=null; renderHome(); };
+  document.getElementById("retry").onclick = ()=> startQuiz(quiz.mode);
+  const rv = document.getElementById("toReview");
+  if(rv) rv.onclick = ()=> startQuiz("review");
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+renderHome();
+</script>
